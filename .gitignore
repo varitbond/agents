@@ -1,0 +1,13 @@
+# Credentials
+config.env
+.env
+# Placed here by the Claude app through the ~/.claude/skills link
+skills/synced/
+# Tool and runtime state
+.agents/*
+!.agents/plans/
+.claude/settings.local.json
+.system/
+.tgrep/
+__pycache__/
+.DS_Store
