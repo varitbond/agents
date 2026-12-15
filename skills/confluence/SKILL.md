@@ -72,6 +72,8 @@ Writes default to mcp-atlassian (fuller surface, first-class storage macros); Ro
 
 ## Author pages that render
 
+Write a new page in English unless the user asks for another language; when updating, keep the page's existing language.
+
 Each server round-trips a different format:
 
 - **Rovo: `html` contentFormat** - round-trip safe and the only form the remote server accepts; legacy storage-format `<ac:structured-macro>` markup is rejected. Panels/status/expands/layouts use Confluence-HTML data-type nodes - follow the editor contract, never raw wiki markup.
