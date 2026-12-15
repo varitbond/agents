@@ -43,7 +43,7 @@ Use for whole-repository scans, external contract changes, dependency impact, sh
 
 ## Report language and voice
 
-- Use a language already chosen by the user. Otherwise, when report generation begins, ask once: Thai or English? Do not pause already-authorized evidence work. At the report-write boundary, use the reply if present; otherwise use English. Do not ask again.
+- Write the report in the language of the user's latest message, unless they named another. Do not ask.
 - Write like a human technical reviewer: lead with the bottom line, explain what changed and why it matters, then show only the evidence needed to trust the conclusion and the decision required.
 - Prefer short paragraphs, concrete verbs, and meaningful headings. Define unavoidable terms once. Keep code identifiers, field names, statuses, paths, and page IDs exact.
 - Do not narrate the AI process, use generic filler, repeat the same fact in multiple sections, expose tool logs, or emit empty tables/sections.

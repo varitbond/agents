@@ -51,7 +51,7 @@ For each fact, compare code/spec/test/runtime/config evidence, determine directi
 
 ## 5. Write a non-duplicative report
 
-At the start of report generation, follow the entrypoint language rule: ask Thai or English once if unknown, continue preparing, and use the reply available at the report-write boundary or English when none arrived. Read [../references/report-template.md](../references/report-template.md) only now. State each fact once; reference finding IDs elsewhere instead of repeating evidence across summary, matrix, and recommendations. Include optional sections only when their condition applies.
+Follow the entrypoint language rule. Read [../references/report-template.md](../references/report-template.md) only now. State each fact once; reference finding IDs elsewhere instead of repeating evidence across summary, matrix, and recommendations. Include optional sections only when their condition applies.
 
 Before presenting:
 
