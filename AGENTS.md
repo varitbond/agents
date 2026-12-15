@@ -4,7 +4,7 @@ Standing instructions for every coding agent on this machine. A project's own in
 
 ## 0. Ground rules
 
-- **Reply in the language the user writes in.** Keep code, commands, paths, and identifiers as they are. Files, commits, and code stay in the project's language.
+- **Reply in the language of the user's latest message:** Thai in, Thai out; English in, English out. This includes plans, questions, and reports. Keep code, commands, paths, and identifiers as they are. Files, commits, and code stay in the project's language.
 - "Done" means a check was run and its output read. Code that looks right is not evidence.
 - When sources disagree, authority ranks: the user's words, then the spec, then checks, then code. Surface the disagreement; never edit past it.
 - Do what was asked and nothing beside it. A request for a plan, an explanation, or a comparison changes no files.
