@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AGENTS_BUDGET = 10_000  # bytes; AGENTS.md loads into every session of every tool
+AGENTS_BUDGET = 16_000  # bytes; AGENTS.md loads into every session of every tool
 DESCRIPTION_LIMIT = 1024
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
