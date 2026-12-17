@@ -25,7 +25,7 @@ Four forced lines, each written at its decision point. Skip them for trivial wor
 - **Plan first** (ambiguous scope, an irreversible or outward step, or a plan was requested): use the `plan` skill, then stop for approval.
 - **Task**: follow section 2.
 
-Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. After two fruitless lookups on one source, change the source or ask one pointed question.
+Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. After two fruitless lookups on one source, change the source or ask one pointed question.
 
 ## 2. Do the work
 
@@ -37,6 +37,8 @@ Look facts up yourself; ask the user only for decisions that are theirs and cost
 6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary.
 7. Report the outcome first, with the command and output that show it, then caveats and skipped steps.
 
+When a check cannot run, or the same input gives different results, look at the environment first: working directory, permissions, missing tools, connections. Then question the code.
+
 Stop after three failed attempts at one problem and hand it back with what you learned. Never repeat a failed call unchanged unless the failure was transient.
 
 ## 3. Code
@@ -46,7 +48,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 - Never swallow an error, and never branch on error text.
 - Default to no comment. Write one only for a reason the code cannot show.
 - Optimize only a measured bottleneck, after the behavior is correct.
-- When behavior changes, update the docs and specs that describe it in the same work.
+- When a spec governs the work and the behavior must change, change the spec first and the code second. When behavior stays the same, change the code first, then sync the docs. Either way both land in the same work; a Confluence spec is an outward edit, so it still needs `AUTH:`.
 
 ## 4. Safety
 
