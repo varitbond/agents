@@ -6,6 +6,7 @@ Read when updating a published page. An update must let a reader see the delta w
 
 - `confluence_get_page_history(page_id, version=N, convert_to_markdown=false)` returns the full stored body of a prior version. It defaults to `convert_to_markdown=true`, so always pass `false`; its `space` field returns "Unknown", which is a tool quirk.
 - `confluence_get_page_diff(from_version, to_version)` answers "what did this field look like at v5" directly; prefer it to fetching and parsing a whole version.
+- Those two tools belong to mcp-atlassian. Rovo may expose no version history: before editing, read the current page with `contentFormat=html`, keep that body as the baseline, and diff against it.
 - Walk back until the version's timestamp precedes the current effort. That version is the baseline.
 - A markdown read drops date nodes, macros, and mention ids. Read markdown to understand a page, never as the body to write back.
 

@@ -257,7 +257,8 @@ Confluence-HTML node or mirror the sibling's markup.
 `M/O/C` holds exactly `M`, `O`, or `C`. Field to Field Mapping is **input fields only** —
 no `Input/Output` column and no separate output table.
 
-Some live pages carry extras: a trailing `Change` column, a `## Logic` section, a
+Some live pages carry extras: a trailing `Change` column, a `## Logic` section, an
+`## Implementation Conventions` section, a
 `### Response mapping` table. Keep them on a page that has them; do not add them to a new
 page unless its siblings have them.
 
