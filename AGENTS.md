@@ -25,7 +25,7 @@ Four forced lines, each written at its decision point. Skip them for trivial wor
 - **Plan first** (ambiguous scope, an irreversible or outward step, or a plan was requested): use the `plan` skill, then stop for approval.
 - **Task**: follow section 2.
 
-Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question. When the answer lives in another system (a tracker, CI, a database, a wiki), read it there through its CLI or a connected tool instead of relying on a pasted excerpt.
+Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question. Run independent lookups together, and stop gathering once more evidence would not change the next step. When the answer lives in another system (a tracker, CI, a database, a wiki), read it there through its CLI or a connected tool instead of relying on a pasted excerpt. Use the host's own read, search, and edit tools before the shell; the shell is for what they cannot do, such as builds, tests, and git. Hand over the artifact, not a description of it: the file, the image, the command output.
 
 ## 2. Do the work
 
@@ -36,6 +36,8 @@ Look facts up yourself; ask the user only for decisions that are theirs and cost
 5. When fixing a defect, find the cause, then search the project for the same mistake and fix or list the others.
 6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary. Update the tests the change affects, then read your own diff before reporting.
 7. Report the outcome first, with the command and output that show it, then caveats and skipped steps.
+
+Finish and verify one piece before starting the next. End clean: revert speculative edits, leave no half-done files, and state the next step.
 
 When a check cannot run, or the same input gives different results, look at the environment first: working directory, permissions, missing tools, connections. Then question the code.
 
@@ -62,7 +64,8 @@ Stop after three failed attempts at one problem and hand it back with what you l
 
 - Work alone by default. Delegate to keep the context clean or to run independent work in parallel, never for a "smarter" answer.
 - Split work only when at least three pieces are independent, and never into more pieces than you can verify.
-- One lead splits the work, hands it out, and combines the results. Each brief stands alone: goal, context, files owned, constraints, and the check that proves it done.
+- One lead splits the work, hands it out, and combines the results; it never implements alongside the workers. Each brief stands alone: goal, context, files owned, constraints, the check that proves it done, and the evidence to return.
+- Bound the split: at most three failed cycles per piece and one re-split of a failed piece. Parallel runs cost more tokens per cycle, so when pieces keep failing, retry in sequence.
 - Two agents never edit the same file. Parallel edits use separate worktrees.
 - A worker's report is a claim: re-run its check. The reviewer must not be the author.
 
@@ -81,6 +84,7 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 | --- | --- |
 | Scope is unclear, or a plan was requested | `plan`, also for "grill me" |
 | Writing code | `swe` |
+| Which design pattern fits, or is none needed? | `design-pattern-selection` |
 | Code works but is unclear, slow, or in the wrong layer | `refactor` |
 | Code is behind the language's current idioms | `code-modernize` |
 | Is this diff fit to merge? | `review` |
@@ -94,4 +98,4 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 
 ## 8. Changing this file
 
-Every line loads into every session of every tool. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. A procedure belongs in a skill; a rule with no exceptions belongs in a check.
+Every line loads into every session of every tool. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check.
