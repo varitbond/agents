@@ -65,6 +65,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `design-pattern-selection` | restored, supersedes the drop above | the user wants balance over minimum size; it holds the no-pattern gate and each pattern's pros and cons |
 | 2026-12-17 | `ui-sdk` notes in `swe` | adopted from v9.6.0-beta.2, supersedes the third-party UI drop above | the user's choice |
 | 2026-12-17 | v9.6 invocation metadata (lite and full) | adopted verbatim in the seven skills that came from upstream, supersedes the decline above | the user's choice: automatic use stays small and safe, and a skill called by name runs in full |
+| 2026-12-17 | lite and full tables for `solution-architecture` and `security-audit` (not from upstream) | added | both have a small answer-in-chat path and a large file-writing path; the other five own skills have no such split or already choose their own mode |
 
 The tag `before-trim` holds every skill dropped on 2026-12-17 after that tag, these two included: `git checkout before-trim -- skills/<name>` restores one.
 

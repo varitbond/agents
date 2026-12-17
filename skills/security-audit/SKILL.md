@@ -1,6 +1,9 @@
 ---
 name: security-audit
 description: "Vulnerability review of a codebase, API, service, CLI, or library: the candidate gate that separates a real boundary violation from a best-practice deviation, severity calibrated to demonstrated impact, needs_validation discipline, attack-class coverage, and the report shape. Use for a security question, a focused security review, triage of a reported finding, threat modeling, or a full audit. The full audit workflow runs only on explicit request."
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Security Audit
@@ -8,6 +11,21 @@ description: "Vulnerability review of a codebase, API, service, CLI, or library:
 **Stance:** a finding is a boundary violation with a victim, not a best-practice deviation. The failure mode is a report of "missing rate limit" and "consider rotating keys" — claims that cost an owner more to triage than they are worth, and bury the one real defect beneath. A candidate that cannot name who is harmed and how does not survive the gate.
 
 The forced lines (`INTENT:`, `AUTH:`, `OWED:`) are defined in `AGENTS.md`; [verify](../verify/SKILL.md) owns the evidence discipline this skill applies. An audit is run in a fresh context — never by the author of the code under review.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Mode | guidance · full audit | guidance | full audit |
+| Scope | the code or finding in question · a named service · the whole codebase | the code or finding in question | the target the user names |
+| Checks | source reading · bounded local checks inside the execution boundary | source reading | bounded local checks inside the execution boundary |
+| Output | an answer in chat · `REPORT.md` | an answer in chat | `REPORT.md` |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## Modes
 

@@ -1,6 +1,9 @@
 ---
 name: solution-architecture
 description: "Design and document solution architectures: distill architecturally significant requirements, pin quality attributes as measurable SEI scenarios, choose patterns by context and tradeoff, record decisions as ADRs, model in C4 views, and size/govern the delivery. Use when designing or reviewing a system's architecture, writing ADRs/HLDs/proposals, choosing between architectural patterns, or defining non-functional requirements."
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Solution Architecture
@@ -8,6 +11,21 @@ description: "Design and document solution architectures: distill architecturall
 Architecture is the set of trade-offs you can defend. Requirements → architecture → technology, never in reverse; every significant choice names what it neglected; every quality claim carries a measure. There is no perfect architecture, only one fit to its context.
 
 **When to load:** designing a system or a structure-changing evolution, writing ADRs / HLDs / SADs / proposals, choosing patterns, or defining NFRs. Not for code-level design — [swe](../swe/SKILL.md); measured hot paths — [refactor](../refactor/SKILL.md); proving the build — [verify](../verify/SKILL.md).
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Deliverable | an answer in chat · an ADR · a full design (HLD, proposal) | an answer in chat | the deliverable the request names |
+| Depth | trade-offs of the options at hand · requirements as SEI scenarios, ADRs, and C4 context and container views | the options at hand: gains, costs, and the rejected option and why | the full set, to the termination bar |
+| Sizing | none · estimate ranges, work packages, stakeholders, governance | none | when the request asks for sizing or a proposal |
+| Files | none · written where the project keeps design docs | none | written where the project keeps design docs |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Frame: requirements before shapes
 
