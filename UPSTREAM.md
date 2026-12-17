@@ -19,7 +19,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | Part | Source |
 | --- | --- |
 | `swe`, `refactor`, `review`, `verify`, `plan`, `code-modernize`, `skill-creation`, `scripts/install.sh` | v9.5.0, adapted |
-| `security-audit`, `system-diagramming`, `solution-architecture`, `domain-modeling`, `plan/references/grilling.md`, `skill-creation/references/harness-design.md`, `indexed-search`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
+| `security-audit`, `system-diagramming`, `solution-architecture`, `plan/references/grilling.md`, `skill-creation/references/harness-design.md`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
 | `AGENTS.md` | rewritten from the v9.5.0 structure |
 | `drawio-hla-architect`, `go-style`, `spring-boot`, `review-code-against-confluence`, `confluence/references/write-mechanisms.md`, `scripts/check.py` | original |
 
@@ -49,7 +49,9 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `teamwork` | dropped | its core rules are in `AGENTS.md` section 5; harness design moved to `skill-creation` |
 | 2026-12-17 | `evals` | dropped | there is no suite to run; before-and-after comparison is in `skill-creation` |
 | 2026-12-17 | `design-pattern-selection` | dropped | mostly public knowledge |
+| 2026-12-17 | `indexed-search` | dropped | `tgrep` is not installed and the repositories are small; the `rg -r` trap is in `AGENTS.md` |
+| 2026-12-17 | `domain-modeling` | dropped | no project keeps a `CONTEXT.md`; the format and the decision-record test are in `solution-architecture` |
 
-The tag `before-trim` holds these four skills: `git checkout before-trim -- skills/<name>` restores one.
+The tag `before-trim` holds these six skills: `git checkout before-trim -- skills/<name>` restores one.
 
 Upstream merged 14 skills into others in v7.0.0, then removed 10 more in v9.0.0 without recording a reason, so a v9 removal is not evidence that a skill is redundant here.

@@ -39,7 +39,7 @@ Write an ADR when options were weighed and the choice binds future work; skip it
 
 > In context X, facing requirement Y, we decided Z, neglecting A and B, to achieve C, accepting D.
 
-Keep records immutable — supersede, never rewrite. The conversation-time trigger for offering one (hard to reverse, surprising without context, real trade-off) lives in [domain-modeling](../domain-modeling/SKILL.md); the format stays canonical here.
+Keep records immutable — supersede, never rewrite. Offer one only when all three hold: the choice is hard to reverse, it would surprise a reader without context, and real alternatives existed.
 
 ## 4. Model for the audience
 
@@ -62,6 +62,7 @@ Load the one that answers the question at hand.
 - [Clean architecture](references/clean-architecture.md) — dependency-inward layers, principles, when to use.
 - [Quality attributes](references/quality-attributes.md) — catalog, tactics, trade-offs, testing map, fitness functions.
 - [Decisions](references/decisions.md) — ADR trigger, MADR template, Y-statement, practices.
+- [Glossary format](references/context-format.md) — `CONTEXT.md`, the project's agreed terms; read when a term is ambiguous or conflicts with the code, and write each term down when it settles.
 - [Modeling](references/modeling.md) — C4 zoom ladder, other notations, drawing practice.
 - [Communication](references/communication.md) — per-audience presentations, document skeleton, agile practice.
 - [Delivery contexts](references/delivery-contexts.md) — capability/value-stream framing, estimation, presales, cloud & DR.

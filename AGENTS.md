@@ -25,7 +25,7 @@ Four forced lines, each written at its decision point. Skip them for trivial wor
 - **Plan first** (ambiguous scope, an irreversible or outward step, or a plan was requested): use the `plan` skill, then stop for approval.
 - **Task**: follow section 2.
 
-Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. After two fruitless lookups on one source, change the source or ask one pointed question.
+Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question.
 
 ## 2. Do the work
 
@@ -86,9 +86,8 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 | Is this work really done? | `verify` |
 | Is there a vulnerability? | `security-audit` |
 | Any Confluence read or write | `confluence` |
-| Designing a system | `solution-architecture`; `domain-modeling` for terms |
+| Designing a system | `solution-architecture`, also for decision records and the project glossary |
 | Drawing a system | `drawio-hla-architect` for draw.io; `system-diagramming` for an interactive HTML map |
-| Searching a very large repository | `indexed-search` |
 | Changing this setup, or designing an agent | `skill-creation` |
 
 ## 8. Changing this file
