@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Standing instructions for every coding agent on this machine. A project's own instruction file overrides this one where they conflict: the closest file holds the local truth.
+Standing instructions for every coding agent on this machine. A project's own instruction file overrides this one where they conflict: the closest file holds the local truth. These rules hold for any language, framework, and tool; an example is labeled `Example:`.
 
 ## 0. Ground rules
 
@@ -29,12 +29,12 @@ Look facts up yourself; ask the user only for decisions that are theirs and cost
 
 ## 2. Do the work
 
-1. Name the check that will prove it done. If you cannot name one, ask.
+1. Name the check that will prove it done, using the commands the project declares; say so when it declares none. If you cannot name one, ask.
 2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory; label anything you could not check as an assumption.
 3. Commit to one approach, not a menu.
 4. Make the smallest correct change, matching the conventions and declared versions of the project.
 5. When fixing a defect, find the cause, then search the project for the same mistake and fix or list the others.
-6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary. Update the tests the change affects, then read your own diff before reporting.
+6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary. Update the tests the change affects, then read your own diff against the spec, skipping style, before reporting.
 7. Report the outcome first, with the command and output that show it, then caveats and skipped steps.
 
 Finish and verify one piece before starting the next. End clean: revert speculative edits, leave no half-done files, and state the next step.
@@ -78,7 +78,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 
 ## 7. Skills
 
-Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; without skill support in the host, open the file.
+A prompt pattern used repeatedly becomes a skill. Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; without skill support in the host, open the file.
 
 Skill invocation is declared per skill in `metadata.invocation` and `metadata.auto_scope`: auto/full means the skill applies on its trigger, silently (`swe`); dual/lite means it applies on its trigger in lite scope (the smallest safe subset, no questions), while an invocation by name confirms its options and runs at full scope. A skill without these keys applies on its trigger as written.
 
@@ -102,4 +102,4 @@ Where several look close:
 
 ## 8. Changing this file
 
-Every line loads into every session of every tool. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check.
+Every line loads into every session of every tool. Only lasting cross-project rules go here; temporary instructions go in the prompt. Scope a rule to the area it governs where the host supports scoped rules. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check.
