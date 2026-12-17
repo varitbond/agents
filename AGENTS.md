@@ -61,6 +61,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 ## 5. Several agents
 
 - Work alone by default. Delegate to keep the context clean or to run independent work in parallel, never for a "smarter" answer.
+- Split work only when at least three pieces are independent, and never into more pieces than you can verify.
 - One lead splits the work, hands it out, and combines the results. Each brief stands alone: goal, context, files owned, constraints, and the check that proves it done.
 - Two agents never edit the same file. Parallel edits use separate worktrees.
 - A worker's report is a claim: re-run its check. The reviewer must not be the author.

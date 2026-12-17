@@ -52,6 +52,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `indexed-search` | dropped | `tgrep` is not installed and the repositories are small; the `rg -r` trap is in `AGENTS.md` |
 | 2026-12-17 | `domain-modeling` | dropped | no project keeps a `CONTEXT.md`; the format and the decision-record test are in `solution-architecture` |
 | 2026-12-17 | `solution-architecture` theory files | shortened | definitions the model knows are gone; trade-offs, measures, skeletons, and pitfalls stay |
+| 2026-12-17 | `AGENTS.md` rule: when to split work between agents | adopted | one line; stops small jobs from being split at extra token cost |
 
 The tag `before-trim` holds these six skills: `git checkout before-trim -- skills/<name>` restores one.
 
