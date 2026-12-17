@@ -172,8 +172,6 @@ A skill's text is instruction every agent will follow, so a skill from a zip or 
 
 To ask an agent to do this, say: "Add the skill in `<path>.zip` following README > Add a skill; stop for my approval after step 2; do not push."
 
-To try a skill before adopting it, extract it to `~/.claude/skills/synced/<name>/` instead: Claude sees it on this machine only, and it never reaches git.
-
 ## License
 
 [Apache-2.0](LICENSE.md). Derived from [bouroo/agents](https://github.com/bouroo/agents); see [NOTICE](NOTICE).
