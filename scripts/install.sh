@@ -52,6 +52,7 @@ HOSTS=(
   "gemini|$HOME/.gemini|GEMINI.md|1|commands"
   "codex|$HOME/.codex|AGENTS.md|1|commands"
   "claude|$HOME/.claude|CLAUDE.md|1|commands"
+  "copilot|$HOME/.copilot|copilot-instructions.md|1"
   "qwen|$HOME/.qwen|AGENTS.md|1|commands"
   "opencode|$HOME/.config/opencode|AGENTS.md|1|commands"
   "kilo|$HOME/.config/kilo|AGENTS.md|1|commands"
