@@ -1,11 +1,28 @@
 ---
 name: plan
 description: Use when a task needs a plan before any change — scope is ambiguous, actions are irreversible or outward-facing, the user asked for a plan, or the user asks to be grilled or to stress-test an idea. Interviews the user, writes the plan artifact, and holds the stop-for-approval gate.
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Plan First
 
 Use this before any change when scope is ambiguous, an action is irreversible or outward-facing, or a plan was requested. The output is one plan artifact and a stop for approval, never code yet.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Scope | what the plan must cover — goal, files, systems | the ask as stated | the ask plus what only the user can settle |
+| Depth | design only · design plus ordered steps and a check per step | design plus ordered steps | design plus ordered steps and a check per item |
+| Plan artifact | in the chat · a file in the repo (path) | in the chat | a file in the repo when the repo keeps plans |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## 1. Interview first
 

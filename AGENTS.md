@@ -78,7 +78,11 @@ Stop after three failed attempts at one problem and hand it back with what you l
 
 ## 7. Skills
 
-Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; without skill support in the host, open the file. Where several look close:
+Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; without skill support in the host, open the file.
+
+Skill invocation is declared per skill in `metadata.invocation` and `metadata.auto_scope`: auto/full means the skill applies on its trigger, silently (`swe`); dual/lite means it applies on its trigger in lite scope (the smallest safe subset, no questions), while an invocation by name confirms its options and runs at full scope. A skill without these keys applies on its trigger as written.
+
+Where several look close:
 
 | Situation | Skill |
 | --- | --- |
