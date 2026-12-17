@@ -6,6 +6,7 @@ OpenRewrite recipes and their distribution change across releases. Discover reci
 
 - `maven.compiler.release`, or Gradle `options.release` / toolchain `languageVersion`; then `java -version`.
 - Prefer `--release` to `-source`/`-target`. Only `--release` also limits the JDK API: with `-source 8 -target 8` on a newer JDK, code calling `List.of` (Java 9) compiles and then fails on a real Java 8 runtime. Report a build that sets only source/target; changing it is a build change that needs approval.
+- Spring Boot: read the declared major version first. Versions 3 and 4 differ in the JSON library (Jackson 3), starter and test modules, and removed APIs, so take code and configuration from that version's official docs, and the release notes and migration guide when moving between them.
 - Composite per-LTS upgrade recipes (named for the target JDK, discovered in the catalog) each include the previous — run one LTS at a time for reviewable diffs.
 
 ## Run

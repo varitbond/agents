@@ -80,7 +80,7 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 | Situation | Skill |
 | --- | --- |
 | Scope is unclear, or a plan was requested | `plan`, also for "grill me" |
-| Writing code | `swe`, plus `go-style` or `spring-boot` |
+| Writing code | `swe` |
 | Code works but is unclear, slow, or in the wrong layer | `refactor` |
 | Code is behind the language's current idioms | `code-modernize` |
 | Is this diff fit to merge? | `review` |

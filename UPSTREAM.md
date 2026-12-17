@@ -21,7 +21,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | `swe`, `refactor`, `review`, `verify`, `plan`, `code-modernize`, `skill-creation`, `scripts/install.sh` | v9.5.0, adapted |
 | `security-audit`, `system-diagramming`, `solution-architecture`, `plan/references/grilling.md`, `skill-creation/references/harness-design.md`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
 | `AGENTS.md` | rewritten from the v9.5.0 structure |
-| `drawio-hla-architect`, `go-style`, `spring-boot`, `review-code-against-confluence`, `confluence/references/write-mechanisms.md`, `scripts/check.py` | original |
+| `drawio-hla-architect`, `review-code-against-confluence`, `confluence/references/write-mechanisms.md`, `scripts/check.py` | original |
 
 ## Decisions
 
@@ -60,7 +60,8 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | v8 harness design | adopted in part | two axes, environment, schema cost, and state check; the graph vocabulary stays out |
 | 2026-12-17 | v8 delivery plays, runtime state, and graph references; SOUL file | skipped | organization process and vocabulary this setup does not use |
 | 2026-12-17 | v8 Go version table, `lead` and `worker` agents, automation template, upstream's draw.io fork with a QA script | open | waiting for the user's choice; the draw.io fork has not been read |
+| 2026-12-17 | `go-style`, `spring-boot` (not from upstream) | dropped | general knowledge that had fallen behind Go 1.27 and Spring Boot 4; `swe` and `code-modernize` cover the work, and team conventions belong in each project's own `AGENTS.md` |
 
-The tag `before-trim` holds these six skills: `git checkout before-trim -- skills/<name>` restores one.
+The tag `before-trim` holds every skill dropped on 2026-12-17 after that tag, these two included: `git checkout before-trim -- skills/<name>` restores one.
 
 Upstream merged 14 skills into others in v7.0.0, then removed 10 more in v9.0.0 without recording a reason, so a v9 removal is not evidence that a skill is redundant here.
