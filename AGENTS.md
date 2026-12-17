@@ -76,7 +76,7 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 
 | Situation | Skill |
 | --- | --- |
-| Scope is unclear, or a plan was requested | `plan`; `grilling` for a long interview; `wayfinder` when it spans many sessions |
+| Scope is unclear, or a plan was requested | `plan`, also for "grill me"; `wayfinder` when it spans many sessions |
 | Writing code | `swe`, plus `go-style` or `spring-boot` |
 | Code works but is unclear, slow, or in the wrong layer | `refactor` |
 | Code is behind the language's current idioms | `code-modernize` |

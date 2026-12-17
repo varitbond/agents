@@ -1,13 +1,6 @@
----
-name: grilling
-description: "Interview the user in numbered frontier rounds to reach shared understanding of a plan or decision, mapping choices as a design tree. Use when scope is ambiguous, an action is irreversible or outward-facing, a plan is requested, or the user asks to be grilled."
----
-
 # Grilling
 
-Interview the user until you reach shared understanding of a plan, decision, or idea. This is the technique behind the plan-first route in `AGENTS.md` and the [plan](../plan/SKILL.md) skill: ambiguity drains through conversation, never through guessing.
-
-> **Override.** A project-level planning process that explicitly supersedes this skill wins.
+Interview the user until you reach shared understanding of a plan, decision, or idea. Read when the user asks to be grilled, or when a plan hangs on many linked decisions: ambiguity drains through conversation, never through guessing.
 
 ## The design tree
 
@@ -35,7 +28,7 @@ Finding _facts_ is your job, never the user's: when a frontier question needs a 
 
 ## Completion
 
-The interview is done when the frontier is empty: every branch visited, nothing left silently assumed. Then produce the plan with one recommendation and **STOP** for approval — never act on the interview's outcome on your own authority. [artifacts](../plan/references/artifacts.md) owns the `intent` / `spec` / `PLAN.md` shapes the approval produces.
+The interview is done when the frontier is empty: every branch visited, nothing left silently assumed. Then produce the plan with one recommendation and **STOP** for approval — never act on the interview's outcome on your own authority. [artifacts](artifacts.md) owns the `intent` / `spec` / `PLAN.md` shapes the approval produces.
 
 ## Common mistakes
 
@@ -50,7 +43,7 @@ The interview is done when the frontier is empty: every branch visited, nothing 
 
 ## Cross-references
 
-- [wayfinder](../wayfinder/SKILL.md) runs this method across sessions: its Grilling tickets resolve one decision each; its frontier is the map's takeable tickets, not this session's open questions.
-- [domain-modeling](../domain-modeling/SKILL.md) pins fuzzy terms to canonical ones mid-interview and keeps the resulting language in `CONTEXT.md`.
+- [wayfinder](../../wayfinder/SKILL.md) runs this method across sessions: its Grilling tickets resolve one decision each; its frontier is the map's takeable tickets, not this session's open questions.
+- [domain-modeling](../../domain-modeling/SKILL.md) pins fuzzy terms to canonical ones mid-interview and keeps the resulting language in `CONTEXT.md`.
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (`grilling`, MIT).

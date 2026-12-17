@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Use when a task needs a plan before any change — scope is ambiguous, actions are irreversible or outward-facing, or the user asked for a plan. Interviews the user, writes the plan artifact, and holds the stop-for-approval gate.
+description: Use when a task needs a plan before any change — scope is ambiguous, actions are irreversible or outward-facing, the user asked for a plan, or the user asks to be grilled or to stress-test an idea. Interviews the user, writes the plan artifact, and holds the stop-for-approval gate.
 ---
 
 # Plan First
@@ -9,7 +9,7 @@ Use this before any change when scope is ambiguous, an action is irreversible or
 
 ## 1. Interview first
 
-- Ask every question whose prerequisites are settled in one numbered round, each carrying your recommended answer, until you could write the spec without guessing; for a large decision tree, use [grilling](../grilling/SKILL.md).
+- Ask every question whose prerequisites are settled in one numbered round, each carrying your recommended answer, until you could write the spec without guessing; for a large decision tree, or when the user asks to be grilled, read [grilling](references/grilling.md).
 - Prefer a choice between concrete options over an open question, because a menu is easier to answer than a blank page.
 - Skip questions the repo already answers: read the code, the manifests, and the history first.
 - Stop interviewing when more answers cannot change the plan.
@@ -25,6 +25,31 @@ Read [references/artifacts.md](references/artifacts.md) when the work spans sess
 - Done-when: each item named with the check that confirms it.
 - Exactly one recommendation, not a menu of approaches.
 - For parallel work, the units, each unit's owned files, and each unit's done check.
+
+```markdown
+# [Goal]
+
+## Context
+[files, systems, and the code the change touches]
+
+## Approach
+[the shape before the code: entities, where the change fits, ordered steps]
+
+## Constraints
+[what must not change; scope and environment limits]
+
+## Done when
+| Item | Check | Pass signal |
+| --- | --- | --- |
+| [item] | [command or observation] | [what proves it passed] |
+
+## Parallel units (only when work fans out)
+| Unit | Owned files | Done check |
+| --- | --- | --- |
+
+## Authorization needed
+- [ ] [outward or irreversible step]
+```
 
 ## 3. Validate the plan
 

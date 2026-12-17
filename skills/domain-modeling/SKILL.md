@@ -39,7 +39,7 @@ Offer a decision record only when all three hold: **hard to reverse** (changing 
 
 ## Cross-references
 
-- [grilling](../grilling/SKILL.md) interviews where terms are being pinned: fuzzy language is sharpened mid-round, not after.
+- [grilling](../plan/references/grilling.md) interviews where terms are being pinned: fuzzy language is sharpened mid-round, not after.
 - [solution-architecture](../solution-architecture/SKILL.md) owns ADR format and lifecycle; its bounded contexts are what a `CONTEXT-MAP.md` charts.
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (`domain-modeling`, MIT).
