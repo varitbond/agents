@@ -160,6 +160,20 @@ git worktree remove ../agents-wip
 
 To take ideas from upstream, fetch it (`git fetch original_origin --tags`; push to it is disabled), read what changed with the commands in [`UPSTREAM.md`](UPSTREAM.md), bring in what helps on a branch as above, and record the decision there.
 
+### Add a skill
+
+A skill's text is instruction every agent will follow, so a skill from a zip or another repository is untrusted until it has been read in full.
+
+1. Extract it into an empty directory outside this repository. Run nothing from it.
+2. Read every file. Look for steps that send data out, delete files, or use tokens; for client names, internal links, or secrets; and for overlap with an existing skill.
+3. In a worktree as above, place it at `skills/<name>/`, where the directory matches `name` in `SKILL.md`. Add `metadata.invocation` and `metadata.auto_scope` like the other skills.
+4. Add a row to the Skills table above, and route it from the table in `AGENTS.md` section 7: `check.py` fails on an unrouted skill.
+5. Run `python3 scripts/check.py`, merge, then `scripts/install.sh install claude codex` so the tools that link per skill see it.
+
+To ask an agent to do this, say: "Add the skill in `<path>.zip` following README > Add a skill; stop for my approval after step 2; do not push."
+
+To try a skill before adopting it, extract it to `~/.claude/skills/synced/<name>/` instead: Claude sees it on this machine only, and it never reaches git.
+
 ## License
 
 [Apache-2.0](LICENSE.md). Derived from [bouroo/agents](https://github.com/bouroo/agents); see [NOTICE](NOTICE).
