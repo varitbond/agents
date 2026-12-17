@@ -1,6 +1,8 @@
 # Credentials
 config.env
 .env
+# Organization names and logos for drawio-hla-architect; kept in a separate company repository
+skills/drawio-hla-architect/private/
 # Placed here by the Claude app through the ~/.claude/skills link
 skills/synced/
 # Tool and runtime state

@@ -59,7 +59,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `swe` typed mocks; `review` owed lines; Java `--release` trap | adopted | from v8 `quality`, `unslop`, `cmd-review`, and `modernize-coding` |
 | 2026-12-17 | v8 harness design | adopted in part | two axes, environment, schema cost, and state check; the graph vocabulary stays out |
 | 2026-12-17 | v8 delivery plays, runtime state, and graph references; SOUL file | skipped | organization process and vocabulary this setup does not use |
-| 2026-12-17 | upstream's draw.io fork with a QA script | open | not read yet |
+| 2026-12-17 | upstream's draw.io fork with a QA script | adopted | replaces the older single-file skill; both scripts read in full and tested. Changed: organization names made generic and the two organization logos removed from the palette (the real palette lives in a machine-local `private/` copy), `--strict` now counts warnings as errors as its help says, the demo writes to the current directory and centres its nodes. Kept from ours: the layer taxonomy and the MySQL, MongoDB and Vault styles, now in `references/`; dropped our seeklogo Kong icon, which the QA rejects |
 | 2026-12-17 | v8 Go version table | skipped | upstream dropped it in v9; a fixed table goes stale (it stops at Go 1.26), and `code-modernize` checks new code with `go fix -diff` against the declared version |
 | 2026-12-17 | v8 `lead` and `worker` agents | skipped | upstream dropped them in v9; their core rules are in `AGENTS.md` section 5, and the files would need an installer column and per-tool formats |
 | 2026-12-17 | v8 automation template | skipped | upstream dropped it in v9; the unattended-run rule is in `AGENTS.md` section 6, and nothing runs unattended yet |
