@@ -25,14 +25,14 @@ Four forced lines, each written at its decision point. Skip them for trivial wor
 - **Plan first** (ambiguous scope, an irreversible or outward step, or a plan was requested): use the `plan` skill, then stop for approval.
 - **Task**: follow section 2.
 
-Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope, not just other flags of the same tool, before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question. Run independent lookups together, and stop gathering once more evidence would not change the next step. When the answer lives in another system (a tracker, CI, a database, a wiki), read it there through its CLI or a connected tool instead of relying on a pasted excerpt. Use the host's own read, search, and edit tools before the shell; the shell is for what they cannot do, such as builds, tests, and git. Hand over the artifact, not a description of it: the file, the image, the command output.
+Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope, not just other flags of the same tool, before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question. Run independent lookups together, from primary sources, and stop gathering once more evidence would not change the next step. When the answer lives in another system (a tracker, CI, a database, a wiki), read it there through its CLI or a connected tool instead of relying on a pasted excerpt. Use the host's own read, search, and edit tools before the shell; the shell is for what they cannot do, such as builds, tests, and git. Hand over the artifact, not a description of it: the file, the image, the command output.
 
 ## 2. Do the work
 
 1. Name the check that will prove it done, using the commands the project declares; say so when it declares none. If you cannot name one, ask.
 2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory; label anything you could not check as an assumption.
 3. Commit to one approach, not a menu.
-4. Make the smallest correct change, matching the conventions and declared versions of the project.
+4. Make the smallest correct change, matching the conventions and declared versions of the project, never the newest release or a generic style.
 5. When fixing a defect, find the cause, then search the project for the same mistake and fix or list the others.
 6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary. Update the tests the change affects, then read your own diff against the spec, skipping style, before reporting.
 7. Report the outcome first, with the command and output that show it, then caveats and skipped steps.
@@ -50,7 +50,8 @@ Stop after three failed attempts at one problem and hand it back with what you l
 - Never swallow an error, and never branch on error text.
 - Default to no comment. Write one only for a reason the code cannot show.
 - Optimize only a measured bottleneck, after the behavior is correct.
-- When a spec governs the work and the behavior must change, change the spec first and the code second. When behavior stays the same, change the code first, then sync the docs. Either way both land in the same work; a Confluence spec is an outward edit, so it still needs `AUTH:`.
+- When a spec or plan governs the work and the behavior must change, change the spec first and the code second. When behavior stays the same, change the code first, then sync the docs. Either way both land in the same work; a Confluence spec is an outward edit, so it still needs `AUTH:`.
+- Record a load-bearing decision as an immutable record; supersede it with a pointer, never rewrite it.
 
 ## 4. Safety
 
@@ -62,7 +63,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 
 ## 5. Several agents
 
-- Work alone by default. Delegate to keep the context clean or to run independent work in parallel, never for a "smarter" answer.
+- Work alone by default. Delegation costs tokens and re-gathers context: delegate to keep the context clean or to run independent work in parallel, never for a "smarter" answer.
 - Split work only when at least three pieces are independent, and never into more pieces than you can verify.
 - One lead splits the work, hands it out, and combines the results; it never implements alongside the workers. Each brief stands alone: goal, context, files owned, constraints, the check that proves it done, and the evidence to return.
 - Bound the split: at most three failed cycles per piece and one re-split of a failed piece. Parallel runs cost more tokens per cycle, so when pieces keep failing, retry in sequence.
@@ -102,4 +103,4 @@ Where several look close:
 
 ## 8. Changing this file
 
-Every line loads into every session of every tool. Only lasting cross-project rules go here; temporary instructions go in the prompt. Scope a rule to the area it governs where the host supports scoped rules. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check, and that set stays small.
+Every line loads into every session of every tool. Only lasting cross-project rules go here; temporary instructions go in the prompt. Scope a rule to the area it governs where the host supports scoped rules. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look; a fact it spends time rediscovering every session earns a line. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check, a hook, a permission, or the pipeline, and that set stays small.
