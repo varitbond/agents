@@ -1,0 +1,5 @@
+This repository is a derivative work of https://github.com/bouroo/agents,
+licensed under the Apache License 2.0 (see LICENSE.md).
+
+Files were taken from versions 6.8.0 and 9.5.0 and modified. UPSTREAM.md lists
+where each part came from. Everything else is original to this repository.

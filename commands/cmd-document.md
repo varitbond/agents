@@ -5,7 +5,7 @@ description: "Bootstrap or sync a repo's docs/ tree (systems, flows, ADRs, API e
 
 # Document - Sync docs/ With Code
 
-Docs and code must agree; a stale doc is a bug. Documentation is a **Spec**-stage artifact (§4) that tracks the code through Build and Test — bootstrap a `docs/` tree where none exists, sync an existing one, and run it as an execution graph inside that stage (§4.2). One well-written doc beats many shallow ones. **No options: fully autonomous** — target, type, and scope resolve from the repo's own signals; assumptions are stated in one line, gaps are marked, and nothing waits on a question.
+Docs and code must agree; a stale doc is a bug. Bootstrap a `docs/` tree where none exists, sync an existing one. One well-written doc beats many shallow ones. **No options: fully autonomous** — target, type, and scope resolve from the repo's own signals; assumptions are stated in one line, gaps are marked, and nothing waits on a question.
 
 ## Target
 
@@ -19,7 +19,7 @@ The area to document (`auth`, `email-verification flow`, `sessions-vs-tokens ADR
 | flow | a cross-system runtime path | `docs/flows/<flow>.md` |
 | adr | one architecture decision, immutable once accepted | `docs/architecture/decisions/<slug>.md` |
 | api | one HTTP endpoint: contract, auth, errors, sequence | `docs/api/<service>/<endpoint>.md` |
-| glossary term | a Title Case domain concept | entry in `CONTEXT.md` at the repo root; format: [domain-modeling](../skills/domain-modeling/SKILL.md) |
+| glossary term | a Title Case domain concept | entry in `CONTEXT.md` at the repo root; format: [context-format](../skills/solution-architecture/references/context-format.md) |
 
 Document as a system until it crosses systems; then promote to a flow.
 

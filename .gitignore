@@ -1,10 +1,15 @@
-# Runtime ledger must live in the target project, not this config repo.
-# Ignore all of .agents/ EXCEPT .agents/plans/, which holds committed
-# migration plans and retros for traceability.
+# Credentials
+config.env
+.env
+# Organization names and logos for drawio-hla-architect; kept in a separate company repository
+skills/drawio-hla-architect/private/
+# Placed here by the Claude app through the ~/.claude/skills link
+skills/synced/
+# Tool and runtime state
 .agents/*
 !.agents/plans/
-.DS_Store
-__pycache__/
+.claude/settings.local.json
 .system/
-# Trigram-index search state (indexed-search skill) — tool-managed, never tracked.
 .tgrep/
+__pycache__/
+.DS_Store

@@ -1,39 +1,24 @@
-# Clean Architecture
+# Clean architecture
 
-Organize code in concentric layers with one absolute rule: **all dependencies point inward**. Inner circles know nothing of outer ones — business logic never imports a framework, a database driver, or an HTTP concern. The outer layers are plugins to the core, replaceable without touching business rules. (Same family: hexagonal / ports-and-adapters, onion architecture.)
+Read when deciding the inside of a service, or reviewing one that claims this style (also called hexagonal or onion).
 
-## The four layers
+**The rule:** dependencies point inward. Entities know nothing outside themselves, use cases know entities, adapters know use cases, and frameworks stay at the edge. The core defines the interface; the adapter implements it.
 
-| Layer | Owns | May depend on | Examples |
-|---|---|---|---|
-| **Entities** (domain) | enterprise business rules: entities, value objects, domain services, domain events | nothing | `Order.ApplyDiscount()`, invariants |
-| **Use Cases** (application) | application-specific rules: orchestrate entities, define transaction boundaries | entities | `ProcessOrderUseCase` |
-| **Interface Adapters** | translate data between use-case format and external format | use cases, entities | controllers, presenters, repository implementations |
-| **Frameworks & Drivers** | delivery mechanisms and tools | all inner layers | web framework, ORM, UI, external APIs |
+| Use it for | Skip it for |
+| --- | --- |
+| complex, long-lived business rules | simple CRUD |
+| several teams sharing one core | prototypes |
+| use cases that must be tested without a database or HTTP | hot paths where mapping cost is measured and matters |
 
-Dependencies invert at the boundary: the use case defines a repository *interface*; the adapter layer *implements* it against the real database. The core owns the abstraction; infrastructure conforms to it.
-
-## Principles at work
-
-- **Dependency inversion** — high-level policy and low-level detail both depend on abstractions owned by the high-level side.
-- **Separation of concerns** — one responsibility per layer; UI logic, business rules, and persistence never mix.
-- **Testability** — run use cases in tests with in-memory fakes; no database, no HTTP, no container.
-- **Independence** — swap framework, database, UI, or external agencies without rewriting business rules.
-
-## When to use
-
-✅ Complex business domains with lasting rules · long-lived systems expecting framework churn · high testability demands · multiple teams sharing one core · DDD practice.
-❌ Simple CRUD · prototypes and spikes · performance-critical hot paths (mapping overhead) · small teams on throwaway scope — the layer tax buys nothing there.
-
-## Pitfalls
+**Gains:** testable rules, and a replaceable database or framework. **Costs:** more files, mapping at each boundary, and a slower start.
 
 | Pitfall | Correction |
-|---|---|
-| Anemic domain model — entities are data bags, logic leaks into services | behavior lives on entities; `user.CalculateAge()`, not a service call |
-| Leaking infrastructure — `DbContext`/ORM types appear in use cases | core defines interfaces; adapters implement them |
-| Interface sprawl — one interface per trivial service | abstract only at real substitution or test seams |
-| Fat controllers — business rules in handlers | controllers parse HTTP, call a use case, format the response |
-| Cross-layer entity passing — domain entities as API payloads | DTOs at the boundary; mapping is the cost of isolation |
-| Circular dependencies | break with interfaces or domain events; never patch the dependency rule |
+| --- | --- |
+| Entities are data bags and rules leak into services | put the behavior on the entity |
+| ORM or driver types appear in use cases | the core defines the interface, the adapter implements it |
+| One interface per trivial service | abstract only at a real substitution or test seam |
+| Business rules in controllers | parse, call a use case, format the response |
+| Domain entities used as API payloads | map to a DTO at the boundary |
+| Circular dependencies | break them with an interface or a domain event |
 
-**Relation to system-level styles:** clean architecture governs the *inside* of a service; monolith/microservices/event-driven govern deployment and communication. A well-bounded modular monolith with clean internals is usually the right monolith — and the cheapest extraction path if services ever split.
+This style governs the inside of a service. Monolith, microservices, and event-driven govern how services deploy and talk, so choose the two separately.

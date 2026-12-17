@@ -40,7 +40,7 @@ Copy the template, replace its `ir` block with yours, write `<slug>.html`.
 python3 <this-skill>/references/validate.py <slug>.html
 ```
 
-- `E_*` lines are defects: fix the diagnosed subject only, rerun — the §7 hard bound (3 failed cycles) stops the loop.
+- `E_*` lines are defects: fix the diagnosed subject only, rerun — the hard bound of 3 failed cycles stops the loop.
 - `W_*` lines are judgment calls: resolve them or knowingly accept.
 - L2: view it — open the file or take a headless-browser screenshot; never claim the diagram renders without one look. No browser available? Say so and hand over the validated file.
 

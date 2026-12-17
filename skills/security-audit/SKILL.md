@@ -1,13 +1,31 @@
 ---
 name: security-audit
 description: "Vulnerability review of a codebase, API, service, CLI, or library: the candidate gate that separates a real boundary violation from a best-practice deviation, severity calibrated to demonstrated impact, needs_validation discipline, attack-class coverage, and the report shape. Use for a security question, a focused security review, triage of a reported finding, threat modeling, or a full audit. The full audit workflow runs only on explicit request."
+metadata:
+  invocation: dual
+  auto_scope: lite
 ---
 
 # Security Audit
 
 **Stance:** a finding is a boundary violation with a victim, not a best-practice deviation. The failure mode is a report of "missing rate limit" and "consider rotating keys" — claims that cost an owner more to triage than they are worth, and bury the one real defect beneath. A candidate that cannot name who is harmed and how does not survive the gate.
 
-Load [craft](../craft/SKILL.md) for the artifact gates and [verification](../verification/SKILL.md) for the evidence discipline this skill applies. An audit is [Test](../lifecycle/SKILL.md)-stage work, run by the Verifier seat — never by the author of the code under review.
+The forced lines (`INTENT:`, `AUTH:`, `OWED:`) are defined in `AGENTS.md`; [verify](../verify/SKILL.md) owns the evidence discipline this skill applies. An audit is run in a fresh context — never by the author of the code under review.
+
+## Invocation — lite on trigger, full on request
+
+**Two paths.** On its own trigger this skill runs in lite scope: the smallest safe subset of its work — no behavior-changing action, no scope wider than the trigger implies, no check that mutates the repo or reaches outside it, no options question. Invoked by name it runs at full scope, after confirming its options.
+
+| Option | Values | Lite (auto) | Full (manual) |
+| --- | --- | --- | --- |
+| Mode | guidance · full audit | guidance | full audit |
+| Scope | the code or finding in question · a named service · the whole codebase | the code or finding in question | the target the user names |
+| Checks | source reading · bounded local checks inside the execution boundary | source reading | bounded local checks inside the execution boundary |
+| Output | an answer in chat · `REPORT.md` | an answer in chat | `REPORT.md` |
+
+- Auto path — the skill fires on its trigger: run the lite column, silently. Never ask, never widen scope, never take a full-scope value.
+- Manual path — the user invoked this skill by name: ask once before doing anything, one message listing each option's values with the full-scope value marked recommended. Skip any option the request or the repo already answers.
+- After the answer, restate the chosen options in one line and run the full path.
 
 ## Modes
 
@@ -29,13 +47,13 @@ Every candidate names all six, or it is not a finding:
 5. the **affected principal or resource** — who is harmed
 6. the **concrete result**, observable by an owner
 
-This is §0's anchor discipline aimed at security: the chain terminates in a real victim and a real effect — not in a missing practice, a guessed deployment, a generic crash, or self-impact (your own authority affecting only you).
+The chain terminates in a real victim and a real effect — not in a missing practice, a guessed deployment, a generic crash, or self-impact (your own authority affecting only you).
 
 ## Three states
 
 - **`confirmed`** — source evidence plus a bounded local check establish the whole chain. Only these carry severity.
 - **`needs_validation`** — one specific, source-grounded boundary hypothesis blocked by one *exact* missing fact (a proxy, identity provider, browser, deployment, or runtime behavior absent from the repository). State the missing fact and the safe check that resolves it. **No severity**: this is a blocked hypothesis, not a low-confidence finding.
-- **`rejected`** — the claim failed. Record the claim and why, so the next run does not re-litigate it ([artifacts](../artifacts/SKILL.md) ledger discipline).
+- **`rejected`** — the claim failed. Record the claim and why, so the next run does not re-litigate it in the report.
 
 ## Severity (confirmed only)
 
@@ -49,17 +67,17 @@ Severity reflects **demonstrated** impact, never theoretical reach. The high/med
 
 ## Execution boundary
 
-Source inspection is read-only. A local check is bounded: the target's own build or tests, against fixtures with dummy principals and dummy secrets, stopping at the minimum effect that establishes the defect. Never probe a deployed endpoint, shared service, production identity, other users' data, or a live control plane; never test availability against a shared process; never publish an artifact, alter a release, or spend paid quota. Never log or commit a secret (§10).
+Source inspection is read-only. A local check is bounded: the target's own build or tests, against fixtures with dummy principals and dummy secrets, stopping at the minimum effect that establishes the defect. Never probe a deployed endpoint, shared service, production identity, other users' data, or a live control plane; never test availability against a shared process; never publish an artifact, alter a release, or spend paid quota. Never log or commit a secret.
 
 Absence from the repository is not absence in production, and presence is not assumed: proxy, browser, identity-provider, packaging, and deployment behavior are real controls, so one you cannot verify becomes `needs_validation` with the exact missing fact — never a guess in either direction.
 
-Any outward or irreversible step needs `AUTH:` (§3) — the user's own words authorizing *this exact action*. Loading the skill, finishing a scan, or finding a real bug authorizes none of it.
+Any outward or irreversible step needs `AUTH:` — the user's own words authorizing *this exact action*. Loading the skill, finishing a scan, or finding a real bug authorizes none of it.
 
 ## Hunting
 
 Coverage units are **entry surface × boundary × attack class**, never files. [`references/attack-classes.md`](references/attack-classes.md) lists the classes, each domain's rules for choosing them, and what is not a finding; every unit traces untrusted input from its entry point toward a dangerous sink.
 
-Stay solo for a focused review. Fan out when coverage justifies it (§9 [teamwork](../teamwork/SKILL.md)): one hunter per unit with no shared file, then an agent that did *not* find a candidate re-derives it before it reaches `confirmed` ([verification](../verification/SKILL.md) judge protocol). A hunter's report is testimony; independent re-derivation is evidence.
+Stay solo for a focused review. Fan out when coverage justifies it: one hunter per unit with no shared file, then an agent that did *not* find a candidate re-derives it before it reaches `confirmed` ([verify](../verify/SKILL.md)). A hunter's report is testimony; independent re-derivation is evidence.
 
 A fix names the invariant the code must enforce and the narrowest change that enforces it at the last trusted decision point — or it becomes a `needs_validation` for the control you cannot see. The audit describes fixes; it does not edit the target. Applying them is a separate task.
 

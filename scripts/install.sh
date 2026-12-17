@@ -1,37 +1,26 @@
 #!/usr/bin/env bash
 #
 # install.sh - detect AI coding tools on this machine and install the shared
-# setup into each one's configuration directory. The core doctrine is
+# setup into each one's configuration directory. The core method is
 # host-agnostic; ONLY this script knows concrete hosts. Its knowledge lives in
 # the HOSTS table below: adding a harness is one line here.
 #
 # Per host it installs:
-#   AGENTS.md -> <instruction file>   (the manifesto, renamed per host)
-#   skills/   -> skills/              (whole directory, when the host has one)
-#   commands/ -> <commands dir>       (when the host surfaces custom commands)
-#   agents/   -> agents/              (per-file agent definitions)
+#   AGENTS.md -> <instruction file>   (the entry point, renamed per host)
+#   skills/ -> skills/                (whole-directory link: git pull in this
+#                                      repo updates the host, new skills
+#                                      included. A host whose skills/ holds
+#                                      foreign entries gets per-skill links
+#                                      instead so nothing is shadowed; content
+#                                      still updates on pull, new skills need
+#                                      an install re-run. Dot-directories never
+#                                      ship as skills.)
+#   commands/ -> <commands dir>       (hosts that name one in the table)
 #
-# The agents column declares the destination subdir, the formats the host
-# accepts, and a copy flag. Syntax: <subdir>[:<fmt>...][:copy]
-#   agents             dest subdir 'agents', format md (default), symlinked
-#   agents:md          consume common/<base>.md, install as <base>.md
-#   agents:md-plain    consume common/<base>.plain.md, install as <base>.md (the
-#                      dest name strips '.plain'): the no-name variant, for hosts
-#                      that reject a 'name:' key and derive the id from the filename
-#   agents:toml:copy   consume common/<base>.toml, copied (host rejects symlinks)
-#   -                  host has no agents surface
-# The commands column declares the destination subdir: '1' means the default
-# 'commands', '0' or '-' means the host has no commands surface, and any other
-# token is the subdir name itself (e.g. 'prompts' for hosts that read custom
-# slash commands from there).
-# A file agents/common/<f> applies to a host iff the host declares <f>'s format
-# AND agents/<code>/<installed-name> does not exist (host-specific file wins by
-# installed basename). Format 'md' never consumes a '*.plain.md' file; 'md-plain'
-# consumes only '*.plain.md'.
-# Host-specific files from agents/<code>/ install first, then common files.
-# A legacy dir-level symlink into the repo at the declared agents subdir, or at
-# the sibling 'agent'/'agents' spelling (some hosts scan both), is migrated to
-# per-file links on install and removed on uninstall.
+# Host table format: code|config_dir|instruction_file|skills|commands
+#   skills is 1/0. An empty instruction_file means the host has no global
+#   instruction surface, so doctrine installs to the workspace instead and only
+#   the skills row applies. No current host leaves it empty.
 #
 # Usage:
 #   install.sh detect               show every compatible tool found on this machine
@@ -54,32 +43,25 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFESTO="AGENTS.md"
 SKILLS_DIR="skills"
-COMMANDS_DIR="commands"
-AGENTS_COMMON_DIR="common"
 
 log() { printf '%s\n' "$*" >&2; }
 
 # Host table. Antigravity shares the gemini config dir, so it needs no own row.
-# Format: code|config_dir|instruction_file|skills|commands|agents
-#   surfaces are 1/0; agents declares the destination subdir, the accepted
-#   formats, and a copy flag: <subdir>[:<fmt>...][:copy], or '-' for no surface.
-#   Default format is md, so a bare 'agents' parses as agents + md.
-#
-# An empty instruction_file means the host has no global instruction surface:
-# doctrine installs to the workspace instead (its rules file is project-level),
-# and only the skills row applies. No current host leaves it empty.
+# Format: code|config_dir|instruction_file|skills|commands
 HOSTS=(
-  "gemini|$HOME/.gemini|GEMINI.md|1|1|agents:md"
-  "codex|$HOME/.codex|AGENTS.md|1|1|agents:toml:copy"
-  "claude|$HOME/.claude|CLAUDE.md|1|1|agents:md"
-  "qwen|$HOME/.qwen|AGENTS.md|1|1|agents:md"
-  "opencode|$HOME/.config/opencode|AGENTS.md|1|1|agents:md-plain"
-  "kilo|$HOME/.config/kilo|AGENTS.md|1|1|agents:md-plain"
-  "openclaw|$HOME/.openclaw/workspace|AGENTS.md|1|0|-"
-  "hermes|$HOME/.hermes|SOUL.md|1|0|-"
-  "pi|$HOME/.pi/agent|AGENTS.md|1|0|agents:md"
-  "omp|$HOME/.omp/agent|AGENTS.md|1|prompts|agents:md"
-  "minimax|$HOME/.minimax|AGENTS.md|1|0|-"
+  "gemini|$HOME/.gemini|GEMINI.md|1|commands"
+  "codex|$HOME/.codex|AGENTS.md|1|commands"
+  "claude|$HOME/.claude|CLAUDE.md|1|commands"
+  "copilot|$HOME/.copilot|copilot-instructions.md|1"
+  "dsh|$HOME/.dsh|AGENTS.md|1"
+  "qwen|$HOME/.qwen|AGENTS.md|1|commands"
+  "opencode|$HOME/.config/opencode|AGENTS.md|1|commands"
+  "kilo|$HOME/.config/kilo|AGENTS.md|1|commands"
+  "openclaw|$HOME/.openclaw/workspace|AGENTS.md|1"
+  "hermes|$HOME/.hermes|SOUL.md|1"
+  "pi|$HOME/.pi/agent|AGENTS.md|1"
+  "omp|$HOME/.omp/agent|AGENTS.md|1|prompts"
+  "minimax|$HOME/.minimax|AGENTS.md|1"
 )
 
 MODE="detect"
@@ -92,7 +74,7 @@ for arg in "$@"; do
     --force) FORCE=1 ;;
     --copy) COPY=1 ;;
     --all) ALL=1 ;;
-    -h|--help) sed -n '2,44p' "${BASH_SOURCE[0]}"; exit 0 ;;
+    -h|--help) awk 'NR > 1 && /^#/ { print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}"; exit 0 ;;
     -*) log "error: unknown option $arg"; exit 2 ;;
     *) FILTERS+=("$arg") ;;
   esac
@@ -105,8 +87,7 @@ selected_hosts() {
   local h code wanted dir f
   for h in "${HOSTS[@]}"; do
     code="$(field 1 "$h")"
-    raw_dir="$(field 2 "$h")"
-    dir="$(expand_home "$raw_dir")"
+    dir="$(expand_home "$(field 2 "$h")")"
     wanted=0
     if [[ ${#FILTERS[@]} -gt 0 ]]; then
       for f in "${FILTERS[@]}"; do [[ "$f" == "$code" ]] && wanted=1; done
@@ -125,52 +106,6 @@ ours() { # dest is a symlink pointing inside this repo
     "$REPO_DIR"|"$REPO_DIR"/*) return 0 ;;
     *) return 1 ;;
   esac
-}
-
-# parse_agents_spec <spec> - sets agents_dir, agents_copy, agents_formats.
-#   spec: <subdir>[:<fmt>...][:copy] | -
-parse_agents_spec() {
-  local spec="$1" tok i
-  agents_dir=""; agents_copy=0; agents_formats=""
-  case "$spec" in
-    -|"") return 0 ;;
-  esac
-  local _toks
-  IFS=':' read -r -a _toks <<< "$spec"
-  agents_dir="${_toks[0]}"
-  for (( i=1; i<${#_toks[@]}; i++ )); do
-    tok="${_toks[$i]}"
-    case "$tok" in
-      copy) agents_copy=1 ;;
-      "") ;;
-      *) agents_formats+=" $tok" ;;
-    esac
-  done
-  [[ -n "$agents_formats" ]] || agents_formats=" md"
-}
-
-agents_has_format() { # <ext>
-  local ext="$1" f
-  for f in $agents_formats; do [[ "$f" == "$ext" ]] && return 0; done
-  return 1
-}
-
-# common_map <code> <basename> - echo the installed basename for common/<basename>
-# on this host, or return 1 if it does not apply. A '*.plain.md' file is the
-# no-name variant (format md-plain) installed as '<base>.md'.
-common_map() {
-  local code="$1" base="$2" fmt dest
-  [[ -n "$agents_dir" ]] || return 1
-  if [[ "$base" == *.plain.md ]]; then
-    fmt="md-plain"; dest="${base%.plain.md}.md"
-  else
-    fmt="${base##*.}"
-    [[ "$fmt" == "$base" ]] && return 1
-    dest="$base"
-  fi
-  agents_has_format "$fmt" || return 1
-  [[ -e "$REPO_DIR/agents/$code/$dest" ]] && return 1
-  printf '%s\n' "$dest"
 }
 
 # place <source-abs> <dest> <label>
@@ -201,6 +136,69 @@ place() {
   fi
 }
 
+# skill_dirs - the skill directories this repository actually ships, used for
+# per-skill placement, migration, uninstall and status. A dot-directory under
+# skills/ is machine-local runtime state (a coding CLI drops its own skills
+# into skills/.system/), never doctrine: keep it untracked (see .gitignore),
+# since a whole-dir link exposes everything in the directory.
+skill_dirs() {
+  local d
+  for d in "$REPO_DIR/$SKILLS_DIR"/*/; do
+    [[ -d "$d" ]] || continue
+    case "$(basename "$d")" in .*|synced) continue ;; esac
+    printf '%s\n' "${d%/}"
+  done
+}
+
+# place_skills <skills-dir> - link the whole repository skills/ directory when
+# the target is absent, a link, or a real dir holding only our own artifacts
+# (per-skill links are migrated away first). One directory link means git pull
+# updates the host with no re-run, new skills included. When the dir holds
+# foreign entries (the host's own skills, a CLI's skills/.system/ state), a
+# whole-dir link would shadow them, so fall back to per-skill placement.
+place_skills() {
+  local dest_dir="$1" src entry foreign
+  if [[ -d "$dest_dir" && ! -L "$dest_dir" ]]; then
+    foreign=0
+    while IFS= read -r entry; do
+      ours "$entry" || foreign=1
+    done < <(find "$dest_dir" -mindepth 1 -maxdepth 1)
+    if [[ "$foreign" == "1" ]]; then
+      log "  ($SKILLS_DIR/) $dest_dir holds foreign entries: per-skill links (a dir link would shadow them)"
+      while IFS= read -r src; do
+        place "$src" "$dest_dir/$(basename "$src")" "$SKILLS_DIR/$(basename "$src")"
+      done < <(skill_dirs)
+      return 0
+    fi
+    if [[ "$DRY_RUN" == "1" ]]; then
+      log "  ($SKILLS_DIR/) link $dest_dir -> $REPO_DIR/$SKILLS_DIR (replaces real dir)"
+      return 0
+    fi
+    while IFS= read -r entry; do
+      rm -f "$entry"
+    done < <(find "$dest_dir" -mindepth 1 -maxdepth 1)
+    rmdir "$dest_dir"
+  fi
+  place "$REPO_DIR/$SKILLS_DIR" "$dest_dir" "$SKILLS_DIR/"
+}
+
+# remove_skills <skills-dir> - remove our whole-dir link, or our per-skill
+# links (fallback/legacy), then the directory itself only when nothing else
+# (a user's own skill) remains.
+remove_skills() {
+  local dest_dir="$1" src
+  if [[ -L "$dest_dir" ]]; then
+    remove_one "$dest_dir" "$SKILLS_DIR/"
+    return 0
+  fi
+  while IFS= read -r src; do
+    remove_one "$dest_dir/$(basename "$src")" "$SKILLS_DIR/$(basename "$src")"
+  done < <(skill_dirs)
+  if [[ -d "$dest_dir" && ! -L "$dest_dir" ]]; then
+    [[ "$DRY_RUN" == "1" ]] || rmdir "$dest_dir" 2>/dev/null || true
+  fi
+}
+
 # remove_one <dest> <label>
 remove_one() {
   local dest="$1" label="$2"
@@ -219,18 +217,10 @@ remove_one() {
 
 for h in $(selected_hosts); do
   code="$(field 1 "$h")"
-  raw_cdir="$(field 2 "$h")"
-  cdir="$(expand_home "$raw_cdir")"
+  cdir="$(expand_home "$(field 2 "$h")")"
   instr="$(field 3 "$h")"
   has_skills="$(field 4 "$h")"
-  cmds_spec="$(field 5 "$h")"
-  case "$cmds_spec" in
-    1) cmds_dir="$COMMANDS_DIR" ;;
-    0|-|"") cmds_dir="" ;;
-    *) cmds_dir="$cmds_spec" ;;
-  esac
-  agents_spec="$(field 6 "$h")"
-  parse_agents_spec "$agents_spec"
+  cmds="$(field 5 "$h")"
   [[ -n "$instr" ]] && has_instr=1 || has_instr=0
 
   case "$MODE" in
@@ -240,7 +230,7 @@ for h in $(selected_hosts); do
     ;;
 
   list)
-    log "$code | $(field 2 "$h") | instruction=${instr:-(none: project-level only)} | skills=$has_skills | commands=${cmds_dir:--} | agents=${agents_spec:--}"
+    log "$code | $(field 2 "$h") | instruction=${instr:-(none: project-level only)} | skills=$has_skills"
     ;;
 
   install)
@@ -250,78 +240,22 @@ for h in $(selected_hosts); do
       continue
     fi
     [[ "$has_instr" == "1" ]] && place "$REPO_DIR/$MANIFESTO" "$cdir/$instr" "$MANIFESTO->$instr"
-    [[ "$has_skills" == "1" ]] && place "$REPO_DIR/$SKILLS_DIR" "$cdir/$SKILLS_DIR" "$SKILLS_DIR/"
-    [[ -n "$cmds_dir" ]] && place "$REPO_DIR/$COMMANDS_DIR" "$cdir/$cmds_dir" "$cmds_dir/"
-    if [[ -n "$agents_dir" ]]; then
-      for alt in agent agents; do
-        [[ "$alt" == "$agents_dir" ]] && continue
-        if ours "$cdir/$alt"; then
-          [[ "$DRY_RUN" == "1" ]] || rm "$cdir/$alt"
-          log "  (agents/) removed stale legacy dir link $cdir/$alt"
-        fi
-      done
-      adir="$cdir/$agents_dir"
-      if [[ -L "$adir" ]]; then
-        atgt="$(readlink "$adir")"
-        case "$atgt" in
-          "$REPO_DIR"|"$REPO_DIR"/*)
-            # legacy install style: dir-level link into repo; migrate per-file links
-            [[ "$DRY_RUN" == "1" ]] || { rm "$adir"; mkdir -p "$adir"; }
-            log "  (agents/) migrated legacy dir link $adir -> per-file placement"
-            ;;
-          *)
-            log "  (agents/) SKIP: $adir symlink $atgt (not ours) (migrate manually)"
-            continue
-            ;;
-        esac
-      fi
-      if [[ -d "$REPO_DIR/agents/$code" ]]; then
-        for f in "$REPO_DIR/agents/$code"/*; do
-          [[ -e "$f" ]] || continue
-          place "$f" "$cdir/$agents_dir/$(basename "$f")" "agents/$(basename "$f")" "$agents_copy"
-        done
-      fi
-      for f in "$REPO_DIR/agents/$AGENTS_COMMON_DIR"/*; do
-        [[ -e "$f" ]] || continue
-        base="$(basename "$f")"
-        dest="$(common_map "$code" "$base")" || continue
-        place "$f" "$cdir/$agents_dir/$dest" "agents/$AGENTS_COMMON_DIR/$base" "$agents_copy"
-      done
-    fi
+    [[ "$has_skills" == "1" ]] && place_skills "$cdir/$SKILLS_DIR"
+    if [[ -n "$cmds" ]]; then place "$REPO_DIR/commands" "$cdir/$cmds" "commands->$cmds"; fi
     ;;
 
   uninstall)
     log "== $code =="
     [[ "$has_instr" == "1" ]] && remove_one "$cdir/$instr" "$instr"
-    remove_one "$cdir/$SKILLS_DIR" "$SKILLS_DIR/"
-    [[ -n "$cmds_dir" ]] && remove_one "$cdir/$cmds_dir" "$cmds_dir/"
-    if [[ -n "$agents_dir" ]]; then
-      for alt in agent agents; do
-        if ours "$cdir/$alt"; then
-          [[ "$DRY_RUN" == "1" ]] || rm "$cdir/$alt"
-          log "  (agents/) removed legacy dir link $cdir/$alt"
-        fi
-      done
-      if [[ -d "$REPO_DIR/agents/$code" ]]; then
-        for f in "$REPO_DIR/agents/$code"/*; do
-          [[ -e "$f" ]] || continue
-          remove_one "$cdir/$agents_dir/$(basename "$f")" "agents/$(basename "$f")"
-        done
-      fi
-      for f in "$REPO_DIR/agents/$AGENTS_COMMON_DIR"/*; do
-        [[ -e "$f" ]] || continue
-        base="$(basename "$f")"
-        dest="$(common_map "$code" "$base")" || continue
-        remove_one "$cdir/$agents_dir/$dest" "agents/$AGENTS_COMMON_DIR/$base"
-      done
-    fi
+    [[ "$has_skills" == "1" ]] && remove_skills "$cdir/$SKILLS_DIR"
+    if [[ -n "$cmds" ]]; then remove_one "$cdir/$cmds" "commands"; fi
     ;;
 
   status)
     if [[ ! -d "$cdir" ]]; then log "$code: absent (no $cdir)"; continue; fi
     out=""
-    entries=("$instr:$cdir/$instr" "$SKILLS_DIR:$cdir/$SKILLS_DIR")
-    [[ -n "$cmds_dir" ]] && entries+=("$cmds_dir:$cdir/$cmds_dir")
+    entries=("$instr:$cdir/$instr")
+    if [[ -n "$cmds" ]]; then entries+=("commands:$cdir/$cmds"); fi
     for entry in "${entries[@]}"; do
       name="${entry%%:*}"
       dest="${entry#*:}"
@@ -332,40 +266,26 @@ for h in $(selected_hosts); do
       else s="-"; fi
       out+=" $name=$s"
     done
-    as="-"  # agents: meaningful only when the host declares an agents surface
-    if [[ -n "$agents_dir" ]]; then
-      atotal=0; aours=1; alink=0; areal=0
-      if [[ -d "$REPO_DIR/agents/$code" ]]; then
-        for f in "$REPO_DIR/agents/$code"/*; do
-          [[ -e "$f" ]] || continue
-          atotal=1
-          d="$cdir/$agents_dir/$(basename "$f")"
-          ours "$d" || aours=0
-          [[ -L "$d" ]] && alink=1
-          [[ -e "$d" || -L "$d" ]] && areal=1
-        done
-      fi
-      for f in "$REPO_DIR/agents/$AGENTS_COMMON_DIR"/*; do
-        [[ -e "$f" ]] || continue
-        base="$(basename "$f")"
-        dest="$(common_map "$code" "$base")" || continue
-        atotal=1
-        d="$cdir/$agents_dir/$dest"
-        ours "$d" || aours=0
-        [[ -L "$d" ]] && alink=1
-        [[ -e "$d" || -L "$d" ]] && areal=1
-      done
-      if [[ "$atotal" == "1" ]]; then
-        if [[ "$aours" == "1" ]]; then as="ok"
-        elif [[ "$alink" == "1" ]]; then as="stale"
-        elif [[ "$areal" == "1" ]]; then as="real"
-        else as="-"; fi
-      fi
-      for alt in agent agents; do
-        if ours "$cdir/$alt"; then as="legacy"; fi
-      done
+    # Skills: a whole-dir link into this repo is the desired state (ok); a
+    # real dir reports how many shipped skills are linked per-skill (fallback
+    # for hosts that keep their own entries in skills/).
+    sk_dest="$cdir/$SKILLS_DIR"
+    if [[ -L "$sk_dest" ]]; then
+      if ours "$sk_dest"; then out+=" $SKILLS_DIR=ok"
+      else out+=" $SKILLS_DIR=stale"; fi
+    elif [[ -d "$sk_dest" ]]; then
+      sk_total=0; sk_ok=0
+      while IFS= read -r src; do
+        sk_total=$((sk_total + 1))
+        ours "$sk_dest/$(basename "$src")" && sk_ok=$((sk_ok + 1))
+      done < <(skill_dirs)
+      if [[ "$sk_total" == "0" ]]; then out+=" $SKILLS_DIR=-"
+      elif [[ "$sk_ok" == "$sk_total" ]]; then out+=" $SKILLS_DIR=per-skill ($sk_ok/$sk_total)"
+      elif [[ "$sk_ok" == "0" ]]; then out+=" $SKILLS_DIR=foreign"
+      else out+=" $SKILLS_DIR=partial ($sk_ok/$sk_total)"; fi
+    else
+      out+=" $SKILLS_DIR=-"
     fi
-    out+=" agents=$as"
     log "$code:$out"
     ;;
   esac

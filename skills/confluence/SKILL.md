@@ -1,11 +1,11 @@
 ---
 name: confluence
-description: "Operate Atlassian wikis end-to-end through either supported MCP server - the official Rovo remote MCP server (OAuth; read/search/graph surface) or mcp-atlassian (open-source; hosted or local stdio with an API token; full page CRUD): detect the live surface, resolve sites/shortlinks, search and read pages, author pages whose code blocks and diagrams render, update safely. Load before any Confluence create/update/get/delete."
+description: "Use before any Confluence read or write, or when a wiki link must be resolved, even if the user only says 'put this on the wiki' or 'เอาขึ้น wiki ให้หน่อย'. Operate Atlassian wikis end-to-end through either supported MCP server - the official Rovo remote MCP server (OAuth; read/search/graph surface) or mcp-atlassian (open-source; hosted or local stdio with an API token; full page CRUD): detect the live surface, resolve sites/shortlinks, search and read pages, author pages whose code blocks and diagrams render, update safely, and fall back when the organization blocks MCP writes. Not for Jira issues."
 ---
 
 # Confluence via MCP: Rovo and mcp-atlassian
 
-Two servers, one doctrine. **mcp-atlassian** (open-source, self-hosted or hosted over streamable HTTP) carries full page CRUD, comments, labels, attachments, templates, restrictions. **Rovo MCP server** (Atlassian-hosted remote MCP, `https://mcp.atlassian.com/v1/mcp/authv2`, OAuth 2.1) is richest for reads and cross-product graphs. They complement: Rovo for graph/relationship reads, mcp-atlassian for anything that writes. Guides: <https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/> and <https://github.com/sooperset/mcp-atlassian>.
+Two servers, one method. **mcp-atlassian** (open-source, self-hosted or hosted over streamable HTTP) carries full page CRUD, comments, labels, attachments, templates, restrictions. **Rovo MCP server** (Atlassian-hosted remote MCP, `https://mcp.atlassian.com/v1/mcp/authv2`, OAuth 2.1) is richest for reads and cross-product graphs. They complement: Rovo for graph/relationship reads, mcp-atlassian for anything that writes. Guides: <https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/> and <https://github.com/sooperset/mcp-atlassian>.
 
 **Scope:** drive a configured wiki connection and author content that renders - not a Confluence user guide; targets are whatever the credentials reach.
 
@@ -22,15 +22,9 @@ Rovo write tools surface only when the OAuth grant carries write scopes and the 
 
 ## Connect and authenticate
 
-Prefer what is already reachable. When both remote options are available, **default to the hosted mcp-atlassian endpoint** (one URL, full CRUD, no per-client OAuth) and add Rovo only for the graph/read surface the task needs. Fall back to local stdio only when neither remote endpoint is reachable.
+Use what is already connected. If nothing is, set up Rovo for reads, or mcp-atlassian over local stdio for full CRUD. Never register a third-party hosted endpoint: it would receive the user's API token.
 
-**mcp-atlassian, hosted (default).** Register the streamable-HTTP endpoint and follow the instance's docs for its auth header (Cloud = Atlassian API token, Server/DC = PAT; e.g. <https://mcp-atlassian.soomiles.com/docs>):
-
-```json
-{ "mcpServers": { "mcp-atlassian": { "url": "https://mcp-atlassian.soomiles.com/mcp" } } }
-```
-
-**Rovo (add for reads/graph).** Register the endpoint as an HTTP MCP server in any MCP-compatible client; the hands-off path is Atlassian's self-setup prompt, verbatim:
+**Rovo.** Register the endpoint as an HTTP MCP server in any MCP-compatible client; the hands-off path is Atlassian's self-setup prompt, verbatim:
 
 ```text
 Set up Atlassian Rovo MCP for this agent using the official setup guide at
@@ -45,7 +39,7 @@ Or declare it directly - first call triggers a one-time browser OAuth sign-in:
 { "mcpServers": { "atlassian": { "url": "https://mcp.atlassian.com/v1/mcp/authv2" } } }
 ```
 
-**mcp-atlassian, local stdio (fallback).** `uvx mcp-atlassian` with env credentials - Cloud: `CONFLUENCE_URL`, `CONFLUENCE_USERNAME` (account email), `CONFLUENCE_API_TOKEN`; Server/DC: `CONFLUENCE_URL` + `CONFLUENCE_PERSONAL_TOKEN`. Jira half optional (`JIRA_*` twins).
+**mcp-atlassian, local stdio.** `uvx mcp-atlassian` with env credentials - Cloud: `CONFLUENCE_URL`, `CONFLUENCE_USERNAME` (account email), `CONFLUENCE_API_TOKEN`; Server/DC: `CONFLUENCE_URL` + `CONFLUENCE_PERSONAL_TOKEN`. Jira half optional (`JIRA_*` twins).
 
 ## Resolve before you act
 
@@ -78,26 +72,32 @@ Writes default to mcp-atlassian (fuller surface, first-class storage macros); Ro
 
 ## Author pages that render
 
+Write a new page in English unless the user asks for another language; when updating, keep the page's existing language.
+
 Each server round-trips a different format:
 
 - **Rovo: `html` contentFormat** - round-trip safe and the only form the remote server accepts; legacy storage-format `<ac:structured-macro>` markup is rejected. Panels/status/expands/layouts use Confluence-HTML data-type nodes - follow the editor contract, never raw wiki markup.
 - **mcp-atlassian: `content_format: storage`** (raw XHTML) for macro-bearing pages; `wiki` for quick structural pages; `markdown` (default) only for simple content. On update pass the current `title` (a different title renames) and set `version_comment` - versions bump server-side. `confluence_update_page_section` (heading_text + new_content) rewrites one section's body without touching the rest - lowest-blast-radius path for large pages.
 
-Rules paid for by real breakage (both servers):
+Rules paid for by real breakage, on both servers. Read the reference when its trigger fires:
 
-- Code blocks: html `<pre><code class="language-<lang>">source</code></pre>` with `& < >` HTML-escaped, or the matching storage-format macro on mcp-atlassian.
-- **Never copy a collapsed macro signature back as markdown.** Page reads render code/diagram macros as one signature line - `wide4000json{`, `textwide4000true@startuml`, `bottomname.svg<base64>` - the RENDERED form, not source. When re-authoring a section, re-fence every sample (```lang fences - the converter rebuilds the macro); an unfenced signature line followed by newline-JSON merges into one text paragraph on conversion. Escaping differs by surface: table cells take a single `\_` / `\*` (what the original authoring stored), code-fence bodies take plain characters, and a doubled `\\_` renders a visible backslash - never double-escape.
-- **Section updates are boundary-blind past the headings the matcher recognizes.** `update_page_section` replaces from heading_text to the next heading the tool can see; on pages whose deeper headings (h5/h6, authoring-dependent) it cannot match, the replacement swallows EVERYTHING to EOF. On an unfamiliar page, attempt the real section edit first - a heading miss is a clean error that writes nothing - and always run `get_page_diff` (n-1)->n after a section write; restore from the diff's removed lines or `get_page_history(version=N, convert_to_markdown=false)` when boundaries were eaten.
-- **Diagrams default to PlantUML** via the instance's diagram macro; a bare `<pre><code>@startuml...` NEVER renders (literal text - the one failure invisible on re-read). Rovo: mirror the sibling's Confluence-HTML macro node; mcp-atlassian: author the storage-format macro directly ([references/page-template.md](references/page-template.md) `[storage-form]` snippets apply verbatim). Encode `data` with the reference's **gated encoder** (quote source `safe="/"` -> raw deflate 6 -> base64; pure base64, no `%`) and get its `GATE OK` line **before** publishing - a blank diagram is invisible in the stored body, so the gate is the only pre-push defense. Mirror every diagram's raw source in a collapsed expand so it survives macro outages.
-- Native Mermaid macros are not installed everywhere and third-party ones store out-of-band attachments the API cannot create: Mermaid is manual-via-UI only.
-- **Endpoint/spec pages** follow a fixed template - canonical document order, content-quality rules (dotted-path field rows, full-payload samples with consistent mocks, serialization-tag field names), fixed column sets, per-family variants: [references/page-template.md](references/page-template.md). Decode a live sibling page first and match its family.
-- **Update-change visibility:** a page *update* must make what changed visible in the page itself, not only in version history. Fetch the pre-change baseline - mcp-atlassian `confluence_get_page_history(page_id, version=N, convert_to_markdown=false)` returns version N's full stored body (Rovo: `getConfluencePageDiff`) - walking N backwards until the version's timestamp precedes the current effort, and diff baseline vs new body. Mark every added/changed point with in-page refs: rebuilt tables carry a `Change` column whose New/Modified/Renamed cells hold `C#` (bold the changed field name); removed content ships as `Removed` rows in a `Change Log` table (h3 near the changed sections: `Change # | Date | Field/Section | Change Type | Description`, per-page `C1..Cn`); prose-level shifts take a page-level row (Field `—`). After publish, prove refs bidirectional: every `C#` in the body exists in the Change Log and vice versa, under documented relaxations (`—` page-level rows, `X[].*` aggregate-prefix rows, `Removed` rows anchored only in the baseline). Snippets and gate wording: [references/page-template.md](references/page-template.md) `[changelog]`.
-- **Large pages / payload corruption:** big inline bodies fail two ways - gateways reject outright (502/reset; retry after ~20 s), or the MCP client→server hop **silently corrupts** the call before validation (`InputValidationError ... could not be parsed as JSON`, reporting ~3× the bytes you sent - a transport defect, not an authoring mistake; do not reformat, change the transport). Emit writes **sequentially, one call per message** - parallel writes in one block fused into a single garbled ~100 KB JSON once (rejected pre-write, but only after dead attempts); since solo 15-19 KB writes went through, batching was the trigger, not size. Ladder: smaller `confluence_update_page_section` (a few KB) -> full-body `confluence_update_page` with `content_file` (reads from disk, immune to inline corruption). `content_file` paths are sandboxed to the server's working directory - a `/tmp` payload is rejected as path traversal; stage payloads inside the workspace (e.g. `.agents/<task>/`) and delete them after.
-- **Mermaid sources:** mermaid fences never publish - translate each diagram to the family's PlantUML form ([references/page-template.md](references/page-template.md) has the element mapping and the `plantumlcloud` `data` recipe). Keep the raw Mermaid in the repo doc; only the translated PlantUML ships.
-- **When body reads collapse to pointers (`<<ccr:…>>`):** the ref is a cached *deterministic* result per (page, format) - identical `get_page` retries return the identical ref, so refetching the same page more than once per variable change is a loop (cap: two identical retries). Fallbacks, strongest first: `confluence_get_page_diff` between **adjacent recent versions** (intermittently returns the full unified diff; after your own section edit it is a **recovery oracle** showing exactly what was replaced); `confluence_search` `siteSearch ~ "<distinctive phrase>"` **scoped by `title = "<page>"`** (excerpts blend fragments across sections and pages, so attribute text only via a title-scoped probe); note CQL `ancestor = X` matches **descendants only** - the parent itself needs `title =`. **While reads are down:** replace only *schema-bounded* sections (index catalogs, lineage tables - fully recomputable from code/DDL; their failure mode is a clean heading-miss error and the post-edit diff exposes clobbered content); never append to or rewrite changelogs and field dictionaries (unseen rows would be destroyed); never hand-reconstruct a body from excerpts, memory, or inference - that is fabrication and destroys the unseen majority. Park remaining stale cells in a dated footer comment (`confluence_add_comment`) as the fix checklist, and PENDING it in the report.
+| Trigger | Read |
+| --- | --- |
+| Authoring an endpoint or spec page | [page-template](references/page-template.md): section order, column sets, content rules, diagram encoder |
+| Updating a published page | [page-updates](references/page-updates.md): baseline diff, `#changeN` markers, Change logs row |
+| The page belongs to a "BFF API Specification" family | [page-family-variants](references/page-family-variants.md): its own skeleton |
+| A large page, macros, or diagrams; a failed write; a read that looks wrong | [writing-failure-modes](references/writing-failure-modes.md): symptom, cause, defense |
 
-**Publish-then-prove.** After any write, re-fetch and confirm the stored body contains what you intended (macro wrappers present, sources escaped): Rovo `getConfluencePage(contentFormat="html")`, mcp-atlassian `confluence_get_page(convert_to_markdown: false)`. A narrated success without the read-back is theater - and so is a read-back the transport collapses to `<<ccr:…>>` refs, which proves nothing either way. Front-load what no probe can catch: the pre-push `GATE OK` is the only defense against an invisible diagram encoding defect - run it, don't claim it. When the read-back is truncated, collapsed, or summarized, probe in descending strength: `confluence_get_page_diff` between the previous and new version (a non-empty diff plus the bumped `version` in the write response is the server-side witness, even when the diff body collapses); `confluence_search` `text ~ "<string unique to the new body>"` (search indexes stored body text, but fresh pages lag minutes and macro **parameters** are not indexed, so a miss proves nothing about a `data` param); the update response's bumped `version`; the parent's children listing. For a body pushed via `content_file`, asserting distinctive strings against the pushed file (new data param present, old absent) proves what you *sent*, not what the server stored - keep the version bump as the server-side witness. Whether a diagram actually *paints* is visible only in a browser: say so instead of claiming render success, and never trust another page's encoding as "known-good" unless someone saw that page render.
+- **Match a live sibling first.** Decode one page of the same family and copy its structure; it outranks the template.
+- **Collapsed macro signatures are rendered form, never source.** A read returns `wide4000json{`, not the macro body; re-fence every sample you re-author.
+- **Section updates are boundary-blind** past the headings the matcher recognizes: a miss can eat everything to the end of the page. Diff (n-1)->n after every section write.
+- **Diagrams are PlantUML** through the instance's macro; a bare `<pre><code>@startuml...` never renders, and Mermaid fences never publish. Encode `data` with the template's gated encoder and get `GATE OK` before publishing, because a blank diagram is invisible on re-read.
+- **An update must be visible in the page**, not only in version history: `#changeN` markers plus one Change logs row for the round.
+- **Large inline bodies corrupt in transit.** Send writes one call per message, and move up to `content_file` staged inside the workspace.
+- **Body reads that collapse to `<<ccr:…>>` pointers** are deterministic: two identical retries at most, then the fallbacks in writing-failure-modes. Never rebuild a body from excerpts or memory.
+
+**Publish-then-prove.** After any write, re-fetch and confirm the stored body contains what you intended (macro wrappers present, sources escaped): Rovo `getConfluencePage(contentFormat="html")`, mcp-atlassian `confluence_get_page(convert_to_markdown: false)`. When the read-back is truncated or collapsed, probe as writing-failure-modes describes. Say that a diagram paints only when someone saw it in a browser.
 
 ## Safety
 
-Creating/updating/deleting pages is a hard-to-undo external write: hold the `AUTH:`/`PENDING:` gates ([craft](../craft/SKILL.md)) - quote authorization for the specific target, emit `PENDING:` when unsure. Deletion (`confluence_delete_page`) has no MCP undo - recovery is UI-only and retention-bound; on a permission error, **repurpose** the page (rename + blank body + pointer note) and flag it for manual cleanup.
+Creating/updating/deleting pages is a hard-to-undo external write: hold the `AUTH:` gate - quote authorization for the specific page, and list the write under `OWED:` when you have none. Read [write-mechanisms](references/write-mechanisms.md) before the first write: it covers the order to try, the org-level block, and the copy-paste fallbacks. Deletion (`confluence_delete_page`) has no MCP undo - recovery is UI-only and retention-bound; on a permission error, **repurpose** the page (rename + blank body + pointer note) and flag it for manual cleanup.
