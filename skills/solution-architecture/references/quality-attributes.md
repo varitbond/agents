@@ -1,55 +1,30 @@
-# Quality Attributes
+# Quality attributes
 
-Quality attributes are the real requirements of architecture: users never complain that a system has clean code, they complain when it is slow, down, or breached. Each attribute has named **tactics** (design decisions that achieve it) and predictable **trade-offs** against the others.
+Read when setting NFRs, checking what a design gives up, or planning how to prove it. Write each one as a scenario ([requirements](requirements.md)).
 
-## Catalog
+| Attribute | Measure | Prove with |
+| --- | --- | --- |
+| Performance | p95 and p99 latency, throughput, utilization | load, stress, spike, and endurance tests |
+| Availability, reliability | uptime %, MTTR, RTO, RPO | failure injection, failover test, recovery drill |
+| Security | control coverage, detection time | SAST, DAST, dependency scan, penetration test |
+| Scalability | load ceiling, cost per unit of load | load test at the projected peak |
+| Maintainability | change lead time, coupling | architecture-conformance tests, static analysis |
+| Usability | task completion, error rate | user test, accessibility audit |
 
-| Attribute | Sub-characteristics | Measured by |
-|---|---|---|
-| **Performance** | time behavior, resource utilization, capacity | response time (p95/p99), throughput, utilization |
-| **Reliability** | maturity, availability, fault tolerance, recoverability | MTBF, MTTR, uptime %, RTO/RPO |
-| **Security** | confidentiality, integrity, non-repudiation, accountability, authenticity | incidents, detection time, control coverage |
-| **Usability** | learnability, operability, error protection, accessibility | task completion, satisfaction, error rate |
-| **Maintainability** | modularity, reusability, analysability, modifiability, testability | change lead time, coupling metrics, coverage |
-| **Scalability** | horizontal, vertical, elastic | load-test ceilings, cost per unit of load |
+## Conflicts
 
-Specify each as an SEI scenario (six-part template in the requirements reference).
+| Pair | What happens |
+| --- | --- |
+| Security and performance | encryption and auth checks add latency |
+| Consistency and availability | a network partition forces a choice |
+| Performance and maintainability | clever optimization obscures code |
+| Availability and cost | each extra nine multiplies infrastructure and operations |
+| Security and usability | MFA and strict policy add friction; SSO eases both |
 
-## Tactics
+State which side of each relevant pair the design favors, and why.
 
-| Attribute | Tactics |
-|---|---|
-| Performance | control demand (reduce overhead, manage event rate, sample) · manage resources (increase, concurrency, replicas) · bound usage (execution time, queue sizes, allocations) |
-| Reliability | prevent (transactions, removal from service) · detect (ping/echo, heartbeat, exceptions, checksums) · recover (active/passive redundancy, rollback, retry) |
-| Security | detect attacks (IDS, integrity checks) · resist (authenticate, authorize, encrypt, limit exposure) · react (revoke, lock, notify) · recover (audit trail, restore) |
-| Usability | support user initiative (cancel, undo, multiple views) · support system initiative (task/user/system models) |
-| Maintainability | localize change (semantic coherence, anticipate change) · prevent ripple (hide information, stable interfaces, intermediaries) · defer binding (config, runtime registration, polymorphism) |
-| Scalability | distribute load (balancing) · replicate (data, cache copies) · partition (functional, data sharding) |
+## Fitness functions
 
-## Trade-offs
+Encode what you can in CI: a p95 limit, dependency-direction tests, policy checks on infrastructure code. An attribute with no executable check is a hope.
 
-Attributes never improve together; pick your conflicts deliberately.
-
-| Pair | Coupling |
-|---|---|
-| Security ↔ performance | encryption/CORS/auth add latency; caching can help both |
-| Consistency ↔ availability | CAP: partitions force a choice; sagas/eventual consistency buy availability |
-| Performance ↔ maintainability | clever optimizations obscure code; good modularity serves both |
-| Availability ↔ cost | every extra nine multiplies infrastructure and operational complexity |
-| Security ↔ usability | MFA/complex policies add friction; SSO improves both |
-
-## Testing map
-
-| Attribute | Tests |
-|---|---|
-| Performance | load (expected), stress (beyond), spike (sudden), volume (data), endurance (leaks over time) |
-| Security | SAST, DAST, dependency scanning, penetration test, compliance check |
-| Usability | user tests, A/B, accessibility audit, heuristic review |
-| Reliability/availability | chaos/failure injection, DR drill, failover test |
-| Maintainability | fitness functions, architecture-conformance tests, static analysis |
-
-**Fitness functions**: encode scenarios as automated checks in CI — `assert p95_latency < 200ms`, dependency-direction tests, policy-as-code on IaC. A quality attribute without at least one executable check is a hope.
-
-## Pitfalls
-
-Ignoring NFRs until production · vague quality requirements · unexamined trade-offs · testing quality only at the end · one-size-fits-all targets (a prototype does not need five nines).
+Do not leave NFRs until production, and do not set one target for everything: a prototype does not need five nines.

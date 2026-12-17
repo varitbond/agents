@@ -31,6 +31,8 @@ Start with the simplest style that meets the ASRs and evolve on evidence. Defaul
 | Audit, temporal queries | Event sourcing (+ CQRS) |
 | Prototype / MVP | Monolith on a familiar stack |
 
+Every recommendation states what it gains, what it costs, and which option was rejected and why. Check [patterns](references/patterns.md) for costs before settling.
+
 For complex domains, the code-level discipline is dependency-inward (clean/hexagonal); quality attributes carry tactics and predictable conflicts (e.g. security ↔ performance, availability ↔ consistency).
 
 ## 3. Decide: one ADR per significant choice
@@ -49,7 +51,7 @@ Diagrams are communication, not decoration. Zoom with C4: system context for exe
 
 - **Estimate in ranges**: E = (O + 4M + P)/6, σ = (P − O)/6 — give E ± 2σ, never a point. Name the bias you are correcting (optimism, anchoring, scope creep); decompose an HLD into estimable **WPs**.
 - **Map stakeholders** on power × interest; manage closely only the top quadrant.
-- **Govern with guardrails**: federated model, tiered standards, exceptions with expiry; assess maturity L0–L5 before prescribing process.
+- **Govern with guardrails**: federated model, tiered standards, exceptions with expiry; prescribe only process the organization can operate.
 
 **Termination:** an architecture deliverable is done when every ASR has a measurable scenario, every significant decision has an ADR naming rejected alternatives, the C4 context + container diagrams render at their audience's zoom level, and each scenario that can be automated is encoded as a fitness function or test — an architecture review yielding no executable check is a narrative, not a design.
 
@@ -58,12 +60,12 @@ Diagrams are communication, not decoration. Zoom with C4: system context for exe
 Load the one that answers the question at hand.
 
 - [Requirements analysis](references/requirements.md) — ASRs, SEI scenarios, elicitation, prioritization, traceability.
-- [Patterns](references/patterns.md) — style catalog, data/scaling, resilience, integration, API styles, anti-patterns.
-- [Clean architecture](references/clean-architecture.md) — dependency-inward layers, principles, when to use.
-- [Quality attributes](references/quality-attributes.md) — catalog, tactics, trade-offs, testing map, fitness functions.
+- [Patterns](references/patterns.md) — gains, costs, and when to avoid: styles, data, resilience, integration, APIs, releases.
+- [Clean architecture](references/clean-architecture.md) — the dependency rule, when to use or skip it, pitfalls.
+- [Quality attributes](references/quality-attributes.md) — measures, proofs, conflicts, fitness functions.
 - [Decisions](references/decisions.md) — ADR trigger, MADR template, Y-statement, practices.
 - [Glossary format](references/context-format.md) — `CONTEXT.md`, the project's agreed terms; read when a term is ambiguous or conflicts with the code, and write each term down when it settles.
 - [Modeling](references/modeling.md) — C4 zoom ladder, other notations, drawing practice.
-- [Communication](references/communication.md) — per-audience presentations, document skeleton, agile practice.
-- [Delivery contexts](references/delivery-contexts.md) — capability/value-stream framing, estimation, presales, cloud & DR.
-- [Governance](references/governance.md) — operating models, standards, review boards, maturity, portfolio.
+- [Communication](references/communication.md) — what each reader needs, architecture document skeleton.
+- [Delivery contexts](references/delivery-contexts.md) — HLD skeleton, estimation, pricing, recovery, cloud choices.
+- [Governance](references/governance.md) — standards, review by risk, exceptions, technology retirement.
