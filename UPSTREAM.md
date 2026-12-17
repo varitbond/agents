@@ -2,14 +2,14 @@
 
 This setup started from <https://github.com/bouroo/agents> and no longer merges from it. Upstream is a source of ideas: read what is new, adopt what helps, and record the decision here.
 
-**Last reviewed: v9.5.0** (tag of 2026-12-08)
+**Last reviewed: v9.6.0-beta.1** (2026-12-14)
 
 ## How to review
 
 ```bash
 git fetch original_origin --tags
-git log --oneline v9.5.0..original_origin/main
-git diff --stat v9.5.0 original_origin/main -- AGENTS.md skills
+git log --oneline v9.6.0-beta.1..original_origin/main
+git diff --stat v9.6.0-beta.1 original_origin/main -- AGENTS.md skills
 ```
 
 Read the changed skills, propose adopt / adapt / skip for each, and wait for the user's choice. Apply by hand, add a row below, then move "Last reviewed". Never merge: the histories are unrelated.
@@ -19,7 +19,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | Part | Source |
 | --- | --- |
 | `swe`, `refactor`, `review`, `verify`, `plan`, `code-modernize`, `skill-creation`, `scripts/install.sh` | v9.5.0, adapted |
-| `security-audit`, `system-diagramming`, `solution-architecture`, `design-pattern-selection`, `domain-modeling`, `grilling`, `wayfinder`, `indexed-search`, `teamwork`, `evals`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
+| `security-audit`, `system-diagramming`, `solution-architecture`, `design-pattern-selection`, `domain-modeling`, `plan/references/grilling.md`, `wayfinder`, `indexed-search`, `teamwork`, `evals`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
 | `AGENTS.md` | rewritten from the v9.5.0 structure |
 | `drawio-hla-architect`, `go-style`, `spring-boot`, `review-code-against-confluence`, `confluence/references/write-mechanisms.md`, `scripts/check.py` | original |
 
@@ -38,3 +38,12 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-15 | hosted third-party Confluence endpoint | dropped | it would receive the user's API token |
 | 2026-12-15 | third-party UI and porting tools named in `swe` and `refactor` | dropped | not used here |
 | 2026-12-15 | plugin marketplace manifests | dropped | this setup is installed by symlink |
+| 2026-12-17 | `AGENTS.md` rules: spec first, empty search, environment first | adopted | cut too far in the rewrite |
+| 2026-12-17 | `confluence` from v8.0.0 | adopted, adapted | live pages use `#changeN` and its column sets; round counting and keeping older markers follow the live pages instead |
+| 2026-12-17 | `unslop` from v8.0.0 | two rules moved into `swe` | the rest was already there or known to the model |
+| 2026-12-17 | `grilling` | moved into `plan/references/grilling.md` | same interview method as `plan` |
+| 2026-12-17 | v9.6 report templates and gotchas | adopted | in `plan`, `verify`, `refactor`, `code-modernize`, `skill-creation` |
+| 2026-12-17 | v9.6 invocation metadata (lite and full) | declined | agents only need to know the skills exist |
+| 2026-12-17 | `problem-details` from v8.0.0 | skipped | RFC 9457 is public knowledge |
+
+Upstream merged 14 skills into others in v7.0.0, then removed 10 more in v9.0.0 without recording a reason, so a v9 removal is not evidence that a skill is redundant here.

@@ -65,4 +65,21 @@ A fixer reporting nothing does not mean the code is modern: coverage is partial 
 
 ## 7. Report
 
-Hand over the diff plus evidence (commands and their output), opportunities noted but not applied, and every skipped step named.
+Before handing over, confirm:
+
+- [ ] Target version and fixer come from the manifest, not from recall
+- [ ] The preview, or the diff on a clean tree, was read before applying
+- [ ] One run per build configuration, repeated until nothing changes
+- [ ] Build, lint, and tests are green after the sweep
+- [ ] The diff was reviewed for lost comments, orphaned helpers, and residue
+
+Hand over the diff with this report:
+
+```markdown
+Target: [language and version, and where the version came from]
+Fixers run: [command] -> [exit code]
+Diff: [files changed, rules applied]
+Behavior: [unchanged, with evidence]
+Noted, not applied: [item and benefit]
+Skipped: [step and why]
+```

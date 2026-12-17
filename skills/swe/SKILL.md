@@ -27,6 +27,8 @@ Cross-language principles for code an agent would otherwise get wrong. Formattin
 
 Strip the tells of machine-generated code and text; preserve meaning and match the project's voice.
 
+- A rewrite never invents a fact. Replace "robust retry" with "three attempts over 500 ms" only when the code, config, or user says so; otherwise cut the claim. Numbers, names, scope, and negation survive exactly: "may" does not become "does", and "most" does not become "all".
+- A claim the code does not honor is missing work, not wording. "Handles errors gracefully" beside a `catch` that swallows the error is a defect: report it or fix the code, never soften the sentence to fit.
 - Code: delete comments that restate the code, boilerplate "for later", wrappers/factories/config with a single caller, and generic names — prefer deletion over addition.
 - Workarounds: a quick fix with a justifying comment reads as the established pattern, and each copy makes the next copy more likely — fix the cause and delete the siblings rather than leave an annotated hack.
 - Unrequested markdown: a doc invented to justify a decision, or a one-off correction written down as a permanent rule, is slop; delete it or turn it into a check.

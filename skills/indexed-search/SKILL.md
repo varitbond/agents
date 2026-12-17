@@ -13,7 +13,7 @@ A trigram index turns O(total bytes) scans into candidate-file lookups — up to
 command -v tgrep && tgrep --version
 ```
 
-Present -> drive it (§3-§4). Absent -> `command -v rg` and use ripgrep with the flag map (§5). rg absent too -> the built-in Grep tool. Do not install, build, or download anything to obtain an index; note the chosen engine in your report.
+Present -> drive it (§3-§4). It is Microsoft's `tgrep` (Homebrew formula `tgrep`); the crate of the same name is a different program. Absent -> `command -v rg` and use ripgrep with the flag map (§5). rg absent too -> the built-in Grep tool. Do not install, build, or download anything to obtain an index; note the chosen engine in your report.
 
 ## 2. When the index earns its keep
 
@@ -47,6 +47,9 @@ tgrep -q -- "pat" . && echo HIT     # exit 0 match / 1 none / 2 error — probe,
 
 - Flags that silently degrade to a full scan: `--hidden`, `--no-ignore`, `--text`, single-file paths. Use only when that is the intent.
 - Unsupported rg-style flags **error loudly**, never silently ignored — flag surfaces drift between versions, so trust `tgrep --help` on the running version over any table (including this one).
+
+- **One query, one concept.** After a miss, change the concept, scope, or spelling, one at a time. Repeating the same concept under other flags is not new evidence.
+- **The flag trap:** in ripgrep and tgrep, `-r` means `--replace` and takes a value, so `rg -rn PATTERN` uses `n` as replacement text and rewrites the output without an error. Recursion is the default: use `rg -n PATTERN`.
 
 ## 5. Fallback ladder
 

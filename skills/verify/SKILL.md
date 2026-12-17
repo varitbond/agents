@@ -51,7 +51,17 @@ Two entry modes share one mechanism: judge a completion report, or bring a worki
 ## 8. Verdict and report
 
 - One verdict — VERIFIED / VERIFIED WITH CAVEATS / REFUTED — outcome first, with honest caveats.
-- Report each stage in the fixed shape `stage | command | exit | result`, so the result is machine-scannable.
+- Report each stage in the fixed shape `stage | command | exit | result`, so the result is machine-scannable:
+
+```markdown
+| Stage | Command | Exit | Result |
+| --- | --- | --- | --- |
+| format | `make fmt` | 0 | pass |
+
+VERIFIED | VERIFIED WITH CAVEATS | REFUTED: [one line]
+Caveats: [each gap and its impact]
+Skipped: [each stage not run, and why]
+```
 
 ## 9. Gotchas
 

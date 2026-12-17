@@ -67,3 +67,20 @@ Three tracks, one spine: **shape** (how the code is put together), **speed** (a 
 - Speed track: add the end-to-end gain, the per-call gain, the noise band, and the one-line undo.
 - Structure track: add the gate's exit code observed after the last edit, the layers touched, and the violation instances left outside the scope.
 - Hand back when no reproducible baseline exists, public behavior cannot be restored in scope, or scope expands past the locked plan.
+
+```markdown
+BEHAVIOR PRESERVED | REVERTED | HANDED BACK: [one line]
+Behavior evidence: [command] -> [output]
+Before: [metric]  After: [metric]  Delta: [value]  Noise band: [value]
+Layers touched: [list]  Gate exit code: [code]
+Violations left outside scope: [list]
+Undo: [one line]
+```
+
+Leave out the lines that do not apply to the track.
+
+## 10. Gotchas
+
+- A diff that mixes moved code with a behavior edit cannot be reviewed as a refactor; split it.
+- Renaming during a move makes the reviewer look up every hunk; rename in a separate step.
+- Noise grows with machine load, so run A/A before A/B or the delta means nothing.

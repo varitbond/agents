@@ -45,3 +45,14 @@ A skill captures a repeated workflow so its procedure loads only when the trigge
 ## 9. In this setup
 
 - Skills live at `skills/<name>/SKILL.md`; keep the set small, because a repeated workflow earns a skill and a one-off stays a prompt.
+- Read a third-party skill in full before adding it: its text is instruction the agent will follow.
+
+## 10. Done when
+
+- [ ] `name` matches its directory; `description` says what and when, in words a user would say, within 1024 characters
+- [ ] No trigger overlaps another skill: two skills on one trigger both load, and their instructions fight
+- [ ] The description names the user's intent, not only a tool, and does not match every prompt
+- [ ] Every line survives "would the agent get this wrong without it?"
+- [ ] Body under 500 lines; detail is in `references/` with a load condition
+- [ ] A template exists for each structured artifact it produces
+- [ ] `AGENTS.md` section 7 routes to it, and `python3 scripts/check.py` passes
