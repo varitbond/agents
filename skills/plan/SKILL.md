@@ -23,7 +23,8 @@ Read [references/artifacts.md](references/artifacts.md) when the work spans sess
 - Approach: the design before the code — the entities touched, where the change fits, and the ordered steps — so generation translates an agreed shape, not a guess.
 - Constraints: what must not change, plus the limits on scope and environment.
 - Done-when: each item named with the check that confirms it.
-- Exactly one recommendation, not a menu of approaches.
+- A performance goal names the metric, the workload, and the number: "p99 latency at 500 rps" can be checked, "make it faster" cannot.
+- Exactly one recommendation, not a menu of approaches, plus the options considered and why each lost.
 - For parallel work, the units, each unit's owned files, and each unit's done check.
 
 ```markdown
@@ -34,6 +35,10 @@ Read [references/artifacts.md](references/artifacts.md) when the work spans sess
 
 ## Approach
 [the shape before the code: entities, where the change fits, ordered steps]
+
+## Rejected options
+| Option | Gains | Why not |
+| --- | --- | --- |
 
 ## Constraints
 [what must not change; scope and environment limits]
@@ -48,7 +53,7 @@ Read [references/artifacts.md](references/artifacts.md) when the work spans sess
 | --- | --- | --- |
 
 ## Authorization needed
-- [ ] [outward or irreversible step]
+- [ ] [outward or irreversible step] -> [the user's words that approve it]
 ```
 
 ## 3. Validate the plan

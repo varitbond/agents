@@ -25,16 +25,16 @@ Four forced lines, each written at its decision point. Skip them for trivial wor
 - **Plan first** (ambiguous scope, an irreversible or outward step, or a plan was requested): use the `plan` skill, then stop for approval.
 - **Task**: follow section 2.
 
-Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question.
+Look facts up yourself; ask the user only for decisions that are theirs and costly to reverse. Otherwise choose the conventional option and say so. An empty search result is a miss, not proof of absence: try another term or a wider scope before saying something does not exist. In `rg`, `-r` means replace, not recursive, so `rg -rn` silently rewrites the output; use `rg -n`. After two fruitless lookups on one source, change the source or ask one pointed question. When the answer lives in another system (a tracker, CI, a database, a wiki), read it there through its CLI or a connected tool instead of relying on a pasted excerpt.
 
 ## 2. Do the work
 
 1. Name the check that will prove it done. If you cannot name one, ask.
-2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory.
+2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory; label anything you could not check as an assumption.
 3. Commit to one approach, not a menu.
 4. Make the smallest correct change, matching the conventions and declared versions of the project.
 5. When fixing a defect, find the cause, then search the project for the same mistake and fix or list the others.
-6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary.
+6. Run the project's own checks: static checks on every source change, tests when behavior changes, and one end-to-end path when it crosses a real boundary. Update the tests the change affects, then read your own diff before reporting.
 7. Report the outcome first, with the command and output that show it, then caveats and skipped steps.
 
 When a check cannot run, or the same input gives different results, look at the environment first: working directory, permissions, missing tools, connections. Then question the code.
@@ -69,8 +69,9 @@ Stop after three failed attempts at one problem and hand it back with what you l
 ## 6. Sessions
 
 - One task per session. State that must survive goes in files, not in the conversation.
-- Corrected twice on the same thing: stop, restate what you learned, and start from a better prompt.
-- An unattended run needs a check that decides it is done, a limit that stops it, and a person who signs off the result.
+- When history is compressed, keep the decisions with their reasons, the open work, and the changed files. Drop what can be read again.
+- Corrected twice on the same thing: stop, restate what you learned, and start from a better prompt. Then propose the rule that would have prevented it, in the project's instruction file or a skill.
+- An unattended run needs a check that decides it is done, a stated scope it may touch, a limit that stops it, and a person who signs off the result. It ends with local changes and a report, never an outward step.
 
 ## 7. Skills
 

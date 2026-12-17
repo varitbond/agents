@@ -62,6 +62,8 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 
 - Acquire, then schedule release immediately (`defer`/`finally`/`using`/context manager); report close/flush errors when durability matters.
 - Timeout every external call; limit everything (pool sizes, queue depths, buffers); retry with backoff and a cancellation check between attempts.
+- Size a connection pool to what the dependency can serve; the defaults rarely fit production.
+- Never run one query per row when one query can fetch all rows.
 - Stream large data; never load an unbounded set into memory.
 - Avoid implicit global state and init-time side effects; use explicit constructors and inject dependencies so code is testable. Create your own configured instances of framework clients/routers — shared defaults can be invisibly mutated by any imported package.
 - Keep the entrypoint thin: it alone reads flags/env/args, wires config, and handles exit; core logic takes explicit inputs and returns data or errors — never prints, exits, or reads the environment deep in the call tree.
@@ -80,11 +82,13 @@ Strip the tells of machine-generated code and text; preserve meaning and match t
 - Assert observable behavior and public contracts, not implementation details — coupling to internals turns every refactor into a test rewrite.
 - Table-driven with named cases; test names read as sentences stating the behavior. Writing the test dogfoods the API — awkward setup or naming is a design signal, not a test problem. Independent of execution order; parallelize independent tests.
 - Mock interfaces at the consumer, not concrete types; keep unit tests fast, isolated, deterministic; separate integration tests behind a tag/marker.
+- Type fakes and mocks against the real interface, never loosened to `any` or `Object`, so an interface change breaks the test instead of passing it.
+- A test that only reads back the value its mock was given proves nothing; assert what the code did with it.
 - Cover error and edge paths, not just the happy path; coverage is a gap finder, not a target.
 
 ## 9. Performance, only where measured
 
-Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The speed-path workflow itself — profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill.
+Apply these only after a profile or benchmark names the hot path; on unpredictable sizes or unmeasured code they are premature. The speed-path workflow itself — profile the real workload, freeze the public surface, replay recorded calls, swap reversibly — belongs to the `refactor` skill, whose `references/performance-tactics.md` holds the technique catalog.
 
 - Preallocate collections when the final size is known or estimable; reuse buffers in loops instead of reallocating — fewer allocations, less GC pressure, predictable latency.
 - Batch or buffer expensive per-item calls (syscalls, RPCs, DB writes) to amortize fixed cost; bound batches by size and time, flush on shutdown — an unflushed batch is lost data. Skip batching when per-item latency or immediate durability is the requirement.

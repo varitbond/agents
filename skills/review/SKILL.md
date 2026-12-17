@@ -18,9 +18,10 @@ Review the current changes by severity and end at one verdict. This pass is read
 - Safety and error handling: none swallowed, no branching on error strings.
 - Tests: happy, error, and boundary paths, asserting behavior rather than implementation details.
 - Security: input validation, authorization, and no logged or committed secrets.
-- Performance: flag only with measurement or a clear algorithmic concern.
+- Performance: flag only with measurement or a clear algorithmic concern. A new lock, copy, wider critical section, or query per row with no measurement is a finding on its own.
 - Readability and consistency with the surrounding convention.
 - Simplicity: flag only where you can name what it buys.
+- Owed lines: a behavior change without `INTENT:`, an outward step without `AUTH:`, or a defect fix that never looked for siblings is a SHOULD FIX. Judge this only when the author's report is available.
 - Structure and reuse: duplicated logic that will drift, and a module needing "and" to describe itself.
 
 ## 3. AI-residue tells

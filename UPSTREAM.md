@@ -2,14 +2,14 @@
 
 This setup started from <https://github.com/bouroo/agents> and no longer merges from it. Upstream is a source of ideas: read what is new, adopt what helps, and record the decision here.
 
-**Last reviewed: v9.6.0-beta.1** (2026-12-14)
+**Last reviewed: v9.6.0-beta.2** (2026-12-16)
 
 ## How to review
 
 ```bash
 git fetch original_origin --tags
-git log --oneline v9.6.0-beta.1..original_origin/main
-git diff --stat v9.6.0-beta.1 original_origin/main -- AGENTS.md skills
+git log --oneline v9.6.0-beta.2..original_origin/main
+git diff --stat v9.6.0-beta.2 original_origin/main -- AGENTS.md skills
 ```
 
 Read the changed skills, propose adopt / adapt / skip for each, and wait for the user's choice. Apply by hand, add a row below, then move "Last reviewed". Never merge: the histories are unrelated.
@@ -53,6 +53,13 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `domain-modeling` | dropped | no project keeps a `CONTEXT.md`; the format and the decision-record test are in `solution-architecture` |
 | 2026-12-17 | `solution-architecture` theory files | shortened | definitions the model knows are gone; trade-offs, measures, skeletons, and pitfalls stay |
 | 2026-12-17 | `AGENTS.md` rule: when to split work between agents | adopted | one line; stops small jobs from being split at extra token cost |
+| 2026-12-17 | v9.6.0-beta.2 performance ladder and technique catalog | adopted, merged | the ladder is in `refactor/references/performance.md`; techniques joined `performance-tactics.md` instead of a second catalog in `swe` |
+| 2026-12-17 | `AGENTS.md` rules: read the live system, label assumptions, update tests and read the diff, what compression keeps, unattended scope | adopted | missed in the rewrite |
+| 2026-12-17 | `plan`: rejected options, quoted approval | adopted | from the v8 plan shape and v9.6 |
+| 2026-12-17 | `swe` typed mocks; `review` owed lines; Java `--release` trap | adopted | from v8 `quality`, `unslop`, `cmd-review`, and `modernize-coding` |
+| 2026-12-17 | v8 harness design | adopted in part | two axes, environment, schema cost, and state check; the graph vocabulary stays out |
+| 2026-12-17 | v8 delivery plays, runtime state, and graph references; SOUL file | skipped | organization process and vocabulary this setup does not use |
+| 2026-12-17 | v8 Go version table, `lead` and `worker` agents, automation template, upstream's draw.io fork with a QA script | open | waiting for the user's choice; the draw.io fork has not been read |
 
 The tag `before-trim` holds these six skills: `git checkout before-trim -- skills/<name>` restores one.
 

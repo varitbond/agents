@@ -57,13 +57,14 @@ Date: YYYY-MM-DD · Status: DRAFT | APPROVED | IN PROGRESS | DONE · Scope: <rep
 ## Design
 ## Work packages
 ## Risks
+## Rejected options
 ## DONE_WHEN (executable evidence)
 ## OWED (prescribed but untaken)
 ```
 
 **One vocabulary, everywhere.** Sections, labels, and in-text references use the same tokens: work packages are `WPn` (WP0 allowed as baseline/migration), never "phase", "step", or bare `Pn`. Old heading names (`Context`, `Phases`, `Verification`, `Backlog`) are the drift signatures the sweep below hunts.
 
-## The eight sections of PLAN.md
+## The sections of PLAN.md
 
 - **INTENT** — the `INTENT:` gate as a plan section: what the code will do, and the driver (user statement with date, ticket, spec clause). If code / check / spec disagree, the disagreement is the finding — resolve by authority rank before any work package.
 - **Current state (verified facts)** — the repository as observed, every claim anchored: file:line, command output, module-state tables, branch state. No speculation; unknowns become questions under Decisions or items under OWED.
@@ -71,6 +72,7 @@ Date: YYYY-MM-DD · Status: DRAFT | APPROVED | IN PROGRESS | DONE · Scope: <rep
 - **Design** — the target shape: contracts, policies, API shapes, schemas. Lead with one `mermaid` diagram: `sequenceDiagram` for request flows, `flowchart` for topology and migration shapes. Ground it: every node and edge corresponds to a fact or decision already recorded — the diagram is a view of the plan, not a new source.
 - **Work packages** — execution order; `### WPn — <repo/slice>: <deliverable>`. Each WP names files to touch, mechanics, and its own verify command. Sizing: one WP = one reviewable unit (or one MR); spanning two repos makes it two WPs joined by a sequencing note.
 - **Risks** — table or bullets, including accepted risks and why they are accepted.
+- **Rejected options** — the alternatives considered, what each gained, and why it lost. An empty section means the plan was never questioned.
 - **DONE_WHEN** — the anchor every execution session cites; write it while writing the WPs. One checkbox per terminal check, naming command plus expected observable (exit 0, query count, response body). A check that cannot name its command does not belong here. This is the plan's contract with [verify](../../verify/SKILL.md): the judge re-runs exactly these.
 - **STATUS.md (sibling file, not a section)** — the plan is a planning-phase artifact; execution state never leaks into it. `<slug>/STATUS.md` is the dated ledger, newest on top, cite-don't-narrate: what landed where (branch/commit/tag, merged or not), what is blocked and on what. **Probe before writing it**: run the cheapest observable check (glob a migration, grep a go.mod) rather than trusting the transcript; name the branch, because working-tree evidence can contradict the default branch — "LANDED" claims state the branch they hold on. Update every session that moves the plan.
 - **OWED** — follow-ups deliberately not taken: unfixed siblings of a defect, deferred tickets, ride-alongs. Write "None recorded." if empty. An unlisted pending action reads as fraud.

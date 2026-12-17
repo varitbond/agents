@@ -19,6 +19,13 @@ When designing an agent, a workflow, or a tool surface rather than a skill, read
 
 - `name` is lowercase with hyphens and short; `description` states what the skill does and when to use it, with trigger phrases a user would actually say.
 
+```markdown
+---
+name: <lowercase-hyphen-name>
+description: <when to use it, in the user's own phrases, then what it does. Not for X (other skill).>
+---
+```
+
 ## 3. Body budget
 
 - Keep core instructions in the body, under 500 lines; move detail to `references/` files, each with an explicit load condition ("read X when Y"), never a bare "see references/".

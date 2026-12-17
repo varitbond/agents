@@ -6,6 +6,17 @@
 
 Before optimizing code, verify the time is actually yours. An off-CPU profiler showing I/O wait, a distributed trace naming a slow upstream span, or a thread dump full of workers blocked on socket reads means local tuning will not move the number — fix that component (query tuning, caching, pooling, batch sizing) and re-profile; the internal hot path may have moved or vanished.
 
+## Database and network
+
+Real services are usually slow in I/O, not in code, so look here first.
+
+- **Fix the query first.** A missing index, or an N+1 pattern that runs one query per row instead of one for all rows, outweighs almost any change in application code.
+- **Size the connection pool** to what the dependency can serve, then load-test and adjust. Open, idle, and lifetime limits are tunables; the defaults rarely fit production.
+- **A saturated pool** shows rising wait time with a flat processor. Look there, not in the request handler.
+- **Cut round trips:** batch small operations where the API allows it, and cache results that are expensive to produce and rarely change.
+- **Time out every external call,** so one slow dependency cannot tie up the workers. Too short turns a slow dependency into an error storm; too long keeps workers tied up.
+- **These fixes change behavior.** An index slows writes, and a cache can serve stale data. Each needs its own `INTENT:` line, and `AUTH:` before it reaches production.
+
 ## Route the signal
 
 Time goes to one of four places. Match the profiler signal to the source, then load the countermeasures:
@@ -20,14 +31,18 @@ Time goes to one of four places. Match the profiler signal to the source, then l
 
 ## Allocation churn
 
+The goal is not zero allocations: work only the paths the profile flagged. High memory alone is not a leak, because managed runtimes keep memory on purpose; unbounded growth over time is.
+
 - **Object pooling** — reuse objects through a checkout/return pool in tight loops; tune pool size against contention. Pool only hot paths — maintenance can exceed allocation cost on cold ones.
 - **Preallocation** — reserve capacity when the final size is known, to avoid repeated reallocation and copying. Never preallocate speculatively (10,000 slots for a 10-item common case); preallocate on executable evidence of capacity.
 - **Field alignment** — order struct/record fields largest to smallest to minimize padding and improve cache locality.
-- **Avoid boxing and reflection in hot paths.** Concrete types over erased/dynamic interfaces in loops; typed comparison is 50-200x faster than dynamic reflection.
+- **Avoid boxing and reflection in hot paths.** Concrete types over erased/dynamic interfaces in loops; typed comparison beats dynamic reflection; measure the gap on your own hot path.
 - **Incremental building** — linear-time string/bytes builders over repeated concatenation, which is quadratic in naive forms.
 - **Keep short-lived values off the heap.** Avoid pointers-to-locals and large closure captures that force escape; confirm with an allocation profiler.
 
 ## Lock contention
+
+More concurrency is not more speed: past a point, coordination and contention make the program slower while it looks busier. Add workers only against a measurement.
 
 - **Atomics before mutexes.** An atomic value (counter, flag, single pointer) is cheaper than a lock, never deadlocks, and stays uncontended. A mutex earns its cost only when the critical section spans multiple fields or guards a non-trivial invariant; when reads dominate writes, prefer a reader-writer split.
 - **Worker pools** — fixed pool fed by a queue instead of unmanaged per-request tasks; unbounded tasks exhaust memory under load.
@@ -58,20 +73,34 @@ Time goes to one of four places. Match the profiler signal to the source, then l
 - **Auto-vectorization first**: keep data contiguous, branch-free, loop-independent; reach for explicit SIMD/intrinsics only when measurement proves auto-vectorization failed on a hot loop. Prefer SoA layout and vector-aligned data.
 - **Branch elimination** — conditional moves/bitwise masks where measurement supports it; a mispredicted branch costs more than the arithmetic it replaces.
 - **Release builds are evidence**; debug builds prove nothing. Container runtimes need memory/GC limits at 80-90% of the limit — no limit eventually means OOM.
-- **Unsafe tricks** — justified only when profiling shows >10% improvement in a verified hot path; otherwise safety and portability outweigh them.
+- **Unsafe tricks** — justified only when profiling shows a material improvement in a verified hot path; otherwise safety and portability outweigh them.
 - **Document why** — non-obvious optimizations carry a comment citing benchmark evidence, so cleanup does not silently regress them.
+
+## Instruments
+
+Prefer the tool the project already declares, and read its help for flags.
+
+| Role | Common tools |
+|---|---|
+| CPU profile | Go `pprof` · JVM async-profiler or JFR · Python `py-spy` · Node `--prof` |
+| Allocation profile | Go `pprof` (allocs, heap) · JVM JFR · Python `memray` |
+| Wait or contention | Go `pprof` (block, mutex) · JVM thread dumps · `py-spy dump` |
+| Live worker snapshot | Go goroutine dump · JVM `jstack` |
+| Microbenchmark | Go `testing` · JVM JMH · Python `pytest-benchmark` |
+| Race and leak detection | Go `-race` · JVM thread dumps |
+| Load test | k6 or the generator the project uses |
 
 ## Pitfall checklist
 
 | Mistake | Fix |
 |---|---|
-| Optimizing without profiling | Profile first; intuition is wrong ~80% of the time |
+| Optimizing without profiling | Profile first; intuition is a guess until the profile names the bottleneck |
 | Untuned default HTTP/DB clients | Defaults cap connections low; size to concurrency |
 | Logging in hot loops | Guard evaluation behind an enabled-check or lazy attributes |
 | Exceptions as control flow in hot path | Stack unwinding allocates; use explicit error returns |
-| Reflection / deep equality in production paths | 50-200x slower than typed comparison |
+| Reflection / deep equality in production paths | Typed comparison; measure the gap |
 | No container memory limit | Runtime allocation/GC limit at 80-90% of container memory |
-| Unsafe tricks without benchmark proof | Only with >10% measured improvement |
+| Unsafe tricks without benchmark proof | Only with a material measured improvement |
 | Speculative preallocation | Capacity known via executable evidence only |
 | One big benchmark touching everything | Isolate functions; contaminated results mislead |
 

@@ -1,6 +1,6 @@
 ---
 name: confluence
-description: "Operate Atlassian wikis end-to-end through either supported MCP server - the official Rovo remote MCP server (OAuth; read/search/graph surface) or mcp-atlassian (open-source; hosted or local stdio with an API token; full page CRUD): detect the live surface, resolve sites/shortlinks, search and read pages, author pages whose code blocks and diagrams render, update safely, and fall back when the organization blocks MCP writes. Load before any Confluence create/update/get/delete."
+description: "Use before any Confluence read or write, or when a wiki link must be resolved, even if the user only says 'put this on the wiki' or 'เอาขึ้น wiki ให้หน่อย'. Operate Atlassian wikis end-to-end through either supported MCP server - the official Rovo remote MCP server (OAuth; read/search/graph surface) or mcp-atlassian (open-source; hosted or local stdio with an API token; full page CRUD): detect the live surface, resolve sites/shortlinks, search and read pages, author pages whose code blocks and diagrams render, update safely, and fall back when the organization blocks MCP writes. Not for Jira issues."
 ---
 
 # Confluence via MCP: Rovo and mcp-atlassian

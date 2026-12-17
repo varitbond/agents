@@ -14,6 +14,15 @@ Enter low, climb on a measured bottleneck, and step down when the reason for the
 
 **Walking-skeleton build order.** Build the smallest loop that closes end-to-end on evidence first — one prompt, or the linear sequence — then add a control only when an observed failure demands it. Every routing rule, retry, and sub-agent is a bet on a limitation: place it on evidence, and remove it when a stronger model makes it redundant.
 
+**Every harness feature is a bet that expires.** Each one assumes the model cannot do something alone. Re-check the bet when the model changes, and remove the feature if the model now does it.
+
+## Size it on two axes
+
+- **Action complexity:** how many tools, decisions, and handoffs the job coordinates. High here, spend on routing, bounded tools, and guardrails.
+- **Context complexity:** how much it must gather and keep. High here, spend on state, summaries, and fetching on demand.
+
+They move independently, so size each job from its own two axes, not from the largest job you have seen. When the context window strains, do these in order: **reduce** the work, **offload** material to files the run reads on demand, then **isolate** a part in its own context. More agents come last.
+
 ## Fan-out has two rationales
 
 Running branches in parallel serves one of two purposes, designed differently:
@@ -33,9 +42,24 @@ Tool definitions are as load-bearing as the prompt: they are the interface the m
 - **Boundary against neighbours.** Say how this tool differs from the similar one, or the model will pick the wrong sibling by name resemblance.
 - **Iterate on observed misuse.** When traces show a tool used wrongly, fix the interface first — tighten the description, the signature, the return — before adding a prompt instruction. The prompt compensates for a bad surface; the surface removes the failure class.
 
+## Check the action against the state, not the plan
+
+Before an action runs, check it against the system as it is now and against policy. An action that was valid when planned can be wrong by the time it runs: the file changed, the permission was revoked, the release already shipped. Refuse an action whose precondition no longer holds.
+
 ## Scope the tool surface
 
 Give the agent only the tools its job needs: a narrower surface means less confusion, fewer misuses, and less exposure to injected instructions arriving through tool output. Breadth is not capability — it is surface area. A worker's spawn brief scopes its tools to its task for the same reason; the brief names what the worker may touch, not just what it owes.
+
+A tool's schema is prompt that loads on every turn, used or not. Register only the tools the job needs, and measure the schema cost before connecting a server.
+
+## Define the environment first
+
+Four choices decide what a run can do at all. Check them before blaming the model:
+
+- **Where it runs:** the project root its paths resolve against.
+- **What it may touch:** read and write permissions, narrow by default.
+- **Which commands it may run:** "run the tests" means nothing if the test command is not reachable.
+- **What it connects to:** each connection is capability and exposure at once. Keep write access narrower than read, and treat every result as untrusted.
 
 ## Inject known context; do not ask the model for it
 
