@@ -61,6 +61,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 ## 5. Several agents
 
 - Work alone by default. Delegate to keep the context clean or to run independent work in parallel, never for a "smarter" answer.
+- One lead splits the work, hands it out, and combines the results. Each brief stands alone: goal, context, files owned, constraints, and the check that proves it done.
 - Two agents never edit the same file. Parallel edits use separate worktrees.
 - A worker's report is a claim: re-run its check. The reviewer must not be the author.
 
@@ -76,7 +77,7 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 
 | Situation | Skill |
 | --- | --- |
-| Scope is unclear, or a plan was requested | `plan`, also for "grill me"; `wayfinder` when it spans many sessions |
+| Scope is unclear, or a plan was requested | `plan`, also for "grill me" |
 | Writing code | `swe`, plus `go-style` or `spring-boot` |
 | Code works but is unclear, slow, or in the wrong layer | `refactor` |
 | Code is behind the language's current idioms | `code-modernize` |
@@ -85,11 +86,10 @@ Skills live in `skills/<name>/SKILL.md`. Read one when its description fits; wit
 | Is this work really done? | `verify` |
 | Is there a vulnerability? | `security-audit` |
 | Any Confluence read or write | `confluence` |
-| Designing a system | `solution-architecture`; `design-pattern-selection` for one component; `domain-modeling` for terms |
+| Designing a system | `solution-architecture`; `domain-modeling` for terms |
 | Drawing a system | `drawio-hla-architect` for draw.io; `system-diagramming` for an interactive HTML map |
 | Searching a very large repository | `indexed-search` |
-| Coordinating agents, or designing one | `teamwork` |
-| Changing this setup | `skill-creation`; `evals` to test that the change helped |
+| Changing this setup, or designing an agent | `skill-creation` |
 
 ## 8. Changing this file
 

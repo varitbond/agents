@@ -43,7 +43,6 @@ The interview is done when the frontier is empty: every branch visited, nothing 
 
 ## Cross-references
 
-- [wayfinder](../../wayfinder/SKILL.md) runs this method across sessions: its Grilling tickets resolve one decision each; its frontier is the map's takeable tickets, not this session's open questions.
 - [domain-modeling](../../domain-modeling/SKILL.md) pins fuzzy terms to canonical ones mid-interview and keeps the resulting language in `CONTEXT.md`.
 
 Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (`grilling`, MIT).

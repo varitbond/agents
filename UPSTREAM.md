@@ -19,7 +19,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | Part | Source |
 | --- | --- |
 | `swe`, `refactor`, `review`, `verify`, `plan`, `code-modernize`, `skill-creation`, `scripts/install.sh` | v9.5.0, adapted |
-| `security-audit`, `system-diagramming`, `solution-architecture`, `design-pattern-selection`, `domain-modeling`, `plan/references/grilling.md`, `wayfinder`, `indexed-search`, `teamwork`, `evals`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
+| `security-audit`, `system-diagramming`, `solution-architecture`, `domain-modeling`, `plan/references/grilling.md`, `skill-creation/references/harness-design.md`, `indexed-search`, `confluence`, `commands/cmd-document.md` | v6.8.0, adapted |
 | `AGENTS.md` | rewritten from the v9.5.0 structure |
 | `drawio-hla-architect`, `go-style`, `spring-boot`, `review-code-against-confluence`, `confluence/references/write-mechanisms.md`, `scripts/check.py` | original |
 
@@ -32,7 +32,7 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-15 | `performance` | replaced by `refactor` | kept its tactics as `refactor/references/performance-tactics.md` |
 | 2026-12-15 | `modernize-coding` | replaced by `code-modernize` | the new one reads the toolchain instead of fixed version tables |
 | 2026-12-15 | `artifacts` | moved into `plan/references/artifacts.md` | only useful while planning |
-| 2026-12-15 | `graph-engineering` | kept only `teamwork/references/harness-design.md` | the rest was vocabulary for the old `AGENTS.md` |
+| 2026-12-15 | `graph-engineering` | kept only its harness design reference | the rest was vocabulary for the old `AGENTS.md` |
 | 2026-12-15 | `lifecycle` | dropped | a stage map for the old `AGENTS.md` |
 | 2026-12-15 | `cmd-verify`, `cmd-review`, `cmd-refactor` | dropped | same jobs as the new skills |
 | 2026-12-15 | hosted third-party Confluence endpoint | dropped | it would receive the user's API token |
@@ -45,5 +45,11 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | v9.6 report templates and gotchas | adopted | in `plan`, `verify`, `refactor`, `code-modernize`, `skill-creation` |
 | 2026-12-17 | v9.6 invocation metadata (lite and full) | declined | agents only need to know the skills exist |
 | 2026-12-17 | `problem-details` from v8.0.0 | skipped | RFC 9457 is public knowledge |
+| 2026-12-17 | `wayfinder` | dropped | the user rarely has work that spans many days; `plan` covers the rest |
+| 2026-12-17 | `teamwork` | dropped | its core rules are in `AGENTS.md` section 5; harness design moved to `skill-creation` |
+| 2026-12-17 | `evals` | dropped | there is no suite to run; before-and-after comparison is in `skill-creation` |
+| 2026-12-17 | `design-pattern-selection` | dropped | mostly public knowledge |
+
+The tag `before-trim` holds these four skills: `git checkout before-trim -- skills/<name>` restores one.
 
 Upstream merged 14 skills into others in v7.0.0, then removed 10 more in v9.0.0 without recording a reason, so a v9 removal is not evidence that a skill is redundant here.

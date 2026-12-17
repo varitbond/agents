@@ -59,7 +59,7 @@ Any outward or irreversible step needs `AUTH:` — the user's own words authoriz
 
 Coverage units are **entry surface × boundary × attack class**, never files. [`references/attack-classes.md`](references/attack-classes.md) lists the classes, each domain's rules for choosing them, and what is not a finding; every unit traces untrusted input from its entry point toward a dangerous sink.
 
-Stay solo for a focused review. Fan out when coverage justifies it ([teamwork](../teamwork/SKILL.md)): one hunter per unit with no shared file, then an agent that did *not* find a candidate re-derives it before it reaches `confirmed` ([verify](../verify/SKILL.md)). A hunter's report is testimony; independent re-derivation is evidence.
+Stay solo for a focused review. Fan out when coverage justifies it: one hunter per unit with no shared file, then an agent that did *not* find a candidate re-derives it before it reaches `confirmed` ([verify](../verify/SKILL.md)). A hunter's report is testimony; independent re-derivation is evidence.
 
 A fix names the invariant the code must enforce and the narrowest change that enforces it at the last trusted decision point — or it becomes a `needs_validation` for the control you cannot see. The audit describes fixes; it does not edit the target. Applying them is a separate task.
 

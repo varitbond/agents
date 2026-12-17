@@ -1,11 +1,13 @@
 ---
 name: skill-creation
-description: Use when creating a new skill or revising an existing one — when a repeated workflow is about to be captured, or after real runs expose what a skill missed.
+description: Use when creating a new skill or revising an existing one — when a repeated workflow is about to be captured, after real runs expose what a skill missed, or when designing an agent, a workflow, or a tool surface.
 ---
 
 # Author a Skill
 
 A skill captures a repeated workflow so its procedure loads only when the trigger holds. Author it from real expertise and refine it with real runs, not from general model knowledge.
+
+When designing an agent, a workflow, or a tool surface rather than a skill, read [harness-design](references/harness-design.md).
 
 ## 1. Start from real expertise
 
@@ -41,6 +43,7 @@ A skill captures a repeated workflow so its procedure loads only when the trigge
 ## 8. Refine with real execution
 
 - Run the skill on real tasks, read execution traces not just outputs, and feed all results back; a rule that never fires gets cut.
+- To judge a change, run the same two or three real tasks with the old and the new version and compare the results; keep the change only when it does not do worse.
 
 ## 9. In this setup
 
