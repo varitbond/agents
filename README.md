@@ -144,7 +144,7 @@ Git ignores these; they never leave the machine through this repository.
 python3 scripts/check.py
 ```
 
-It checks skill frontmatter and description length, that every skill is routed from `AGENTS.md`, links, the size of `AGENTS.md` (16,000 bytes: it loads into every session, and Codex caps personal plus project AGENTS.md at 32 KiB), that credential files are ignored, and that no secret or internal identifier is present.
+It checks skill frontmatter and description length, that every skill is routed from `AGENTS.md`, links, the size of `AGENTS.md` (12,000 bytes, about 200 lines, the length Claude Code recommends: it loads into every session), that credential files are ignored, and that no secret or internal identifier is present.
 
 ## Working on this repository
 
