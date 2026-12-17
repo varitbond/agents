@@ -115,7 +115,7 @@ cd ~/Documents/agents
 ./scripts/install.sh status     # check what is linked where
 ```
 
-The installer links `AGENTS.md` (renamed per tool), `skills/`, and `commands/` into each tool's config directory. If a tool's `skills/` already holds its own entries (Codex does), it links each skill one by one instead, so nothing is hidden; new skills then need an install re-run. Real files are never overwritten.
+The installer links `AGENTS.md` (renamed per tool), `skills/`, and `commands/` into each tool's config directory. If a tool's `skills/` already holds its own entries (Codex and Claude do), it links each skill one by one instead, so nothing is hidden; new skills then need an install re-run. Real files are never overwritten.
 
 | Command | Effect |
 | --- | --- |
@@ -137,7 +137,6 @@ Git ignores these; they never leave the machine through this repository.
 | --- | --- |
 | `skills/confluence/config.env` | Personal API token for Confluence REST writes, as described in [write-mechanisms](skills/confluence/references/write-mechanisms.md). |
 | `skills/drawio-hla-architect/private/` | Optional draw.io palette with organization names and logos, kept in a separate private repository. The generator uses it when present and falls back to the generic palette in `resources/`. |
-| `skills/synced/` | Skills placed by the Claude app through the `~/.claude/skills` link. |
 
 ## Check
 
