@@ -29,8 +29,8 @@ Look facts up yourself; ask the user only for decisions that are theirs and cost
 
 ## 2. Do the work
 
-1. Name the check that will prove it done, using the commands the project declares; say so when it declares none. If you cannot name one, ask.
-2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory; label anything you could not check as an assumption.
+1. Name a pass-or-fail check that will prove it done, using the commands the project declares; say so when it declares none. If you cannot name one, ask.
+2. Read the real source before relying on it. Never invent a signature, path, or behavior from memory; label anything you could not check as an assumption, and ask when it matters.
 3. Commit to one approach, not a menu.
 4. Make the smallest correct change, matching the conventions and declared versions of the project, never the newest release or a generic style.
 5. When fixing a defect, find the cause, then search the project for the same mistake and fix or list the others.
@@ -51,6 +51,7 @@ Stop after three failed attempts at one problem and hand it back with what you l
 - Default to no comment. Write one only for a reason the code cannot show.
 - Optimize only a measured bottleneck, after the behavior is correct.
 - When a spec or plan governs the work and the behavior must change, change the spec first and the code second. When behavior stays the same, change the code first, then sync the docs. Either way both land in the same work; a Confluence spec is an outward edit, so it still needs `AUTH:`.
+- A stale doc is a bug: when behavior changes, the docs describing it change in the same work.
 - Record a load-bearing decision as an immutable record; supersede it with a pointer, never rewrite it.
 
 ## 4. Safety
@@ -103,4 +104,4 @@ Where several look close:
 
 ## 8. Changing this file
 
-Every line loads into every session of every tool. Only lasting cross-project rules go here; temporary instructions go in the prompt. Scope a rule to the area it governs where the host supports scoped rules. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look; a fact it spends time rediscovering every session earns a line. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check, a hook, a permission, or the pipeline, and that set stays small.
+Every line loads into every session of every tool. Only lasting cross-project rules go here; project-specific facts go in the project's instruction file; temporary instructions go in the prompt. Scope a rule to the area it governs where the host supports scoped rules. Add a line only when an agent would otherwise get it wrong, and cut one that stops earning its place. Before adding one, ask whether an agent could find it by reading the repository, and whether it would look; a fact it spends time rediscovering every session earns a line. A line that keeps being missed is not fixed with louder wording: the file is too long, or the rule belongs in a check. A procedure belongs in a skill; a rule with no exceptions belongs in a check, a hook, a permission, or the pipeline, and that set stays small.
