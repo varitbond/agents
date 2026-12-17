@@ -59,7 +59,10 @@ Read the changed skills, propose adopt / adapt / skip for each, and wait for the
 | 2026-12-17 | `swe` typed mocks; `review` owed lines; Java `--release` trap | adopted | from v8 `quality`, `unslop`, `cmd-review`, and `modernize-coding` |
 | 2026-12-17 | v8 harness design | adopted in part | two axes, environment, schema cost, and state check; the graph vocabulary stays out |
 | 2026-12-17 | v8 delivery plays, runtime state, and graph references; SOUL file | skipped | organization process and vocabulary this setup does not use |
-| 2026-12-17 | v8 Go version table, `lead` and `worker` agents, automation template, upstream's draw.io fork with a QA script | open | waiting for the user's choice; the draw.io fork has not been read |
+| 2026-12-17 | upstream's draw.io fork with a QA script | open | not read yet |
+| 2026-12-17 | v8 Go version table | skipped | upstream dropped it in v9; a fixed table goes stale (it stops at Go 1.26), and `code-modernize` checks new code with `go fix -diff` against the declared version |
+| 2026-12-17 | v8 `lead` and `worker` agents | skipped | upstream dropped them in v9; their core rules are in `AGENTS.md` section 5, and the files would need an installer column and per-tool formats |
+| 2026-12-17 | v8 automation template | skipped | upstream dropped it in v9; the unattended-run rule is in `AGENTS.md` section 6, and nothing runs unattended yet |
 | 2026-12-17 | `go-style`, `spring-boot` (not from upstream) | dropped | general knowledge that had fallen behind Go 1.27 and Spring Boot 4; `swe` and `code-modernize` cover the work, and team conventions belong in each project's own `AGENTS.md` |
 | 2026-12-17 | `AGENTS.md` rules: run lookups together and stop when more evidence changes nothing, host tools before the shell, hand over the artifact, one piece at a time, end clean, the lead never implements, briefs name the evidence to return, bounded re-split, how to judge a new line | adopted | from v9.6 and the old fork; the rewrite optimized for size, but the user wants balance |
 | 2026-12-17 | `design-pattern-selection` | restored, supersedes the drop above | the user wants balance over minimum size; it holds the no-pattern gate and each pattern's pros and cons |
